@@ -1,0 +1,983 @@
+{
+  "language": "en",
+  "language_probability": 0.9862244129180908,
+  "duration": 77.949375,
+  "segments": [
+    {
+      "start": 0.442,
+      "end": 9.232,
+      "text": " Students book, unit 3, page 43, 17, read and listen.",
+      "words": [
+        {
+          "word": " Students",
+          "start": 0.442,
+          "end": 1.0,
+          "probability": 0.029303506016731262
+        },
+        {
+          "word": " book,",
+          "start": 1.0,
+          "end": 1.363,
+          "probability": 0.7439528703689575
+        },
+        {
+          "word": " unit",
+          "start": 2.07,
+          "end": 2.41,
+          "probability": 0.310397207736969
+        },
+        {
+          "word": " 3,",
+          "start": 2.41,
+          "end": 2.896,
+          "probability": 0.508684515953064
+        },
+        {
+          "word": " page",
+          "start": 3.568,
+          "end": 3.84,
+          "probability": 0.9827573299407959
+        },
+        {
+          "word": " 43,",
+          "start": 3.84,
+          "end": 4.725,
+          "probability": 0.988966166973114
+        },
+        {
+          "word": " 17,",
+          "start": 6.032,
+          "end": 6.904,
+          "probability": 0.9584389925003052
+        },
+        {
+          "word": " read",
+          "start": 7.676,
+          "end": 8.119,
+          "probability": 0.8539110422134399
+        },
+        {
+          "word": " and",
+          "start": 8.557,
+          "end": 8.73,
+          "probability": 0.6085376143455505
+        },
+        {
+          "word": " listen.",
+          "start": 8.73,
+          "end": 9.232,
+          "probability": 0.9952025413513184
+        }
+      ]
+    },
+    {
+      "start": 11.37,
+      "end": 13.013,
+      "text": " Sweet ambition.",
+      "words": [
+        {
+          "word": " Sweet",
+          "start": 11.37,
+          "end": 11.935,
+          "probability": 0.629114031791687
+        },
+        {
+          "word": " ambition.",
+          "start": 12.165,
+          "end": 13.013,
+          "probability": 0.7176746129989624
+        }
+      ]
+    },
+    {
+      "start": 14.213,
+      "end": 19.135,
+      "text": " My name is Talia Asp and I'm from Bergen in Norway.",
+      "words": [
+        {
+          "word": " My",
+          "start": 14.213,
+          "end": 14.49,
+          "probability": 0.9785430431365967
+        },
+        {
+          "word": " name",
+          "start": 14.49,
+          "end": 14.84,
+          "probability": 0.9984388947486877
+        },
+        {
+          "word": " is",
+          "start": 14.84,
+          "end": 15.05,
+          "probability": 0.9974794983863831
+        },
+        {
+          "word": " Talia",
+          "start": 15.05,
+          "end": 15.635,
+          "probability": 0.6632492244243622
+        },
+        {
+          "word": " Asp",
+          "start": 15.805,
+          "end": 16.201,
+          "probability": 0.8522228896617889
+        },
+        {
+          "word": " and",
+          "start": 16.647,
+          "end": 16.88,
+          "probability": 0.5629400014877319
+        },
+        {
+          "word": " I'm",
+          "start": 16.88,
+          "end": 17.11,
+          "probability": 0.9704630374908447
+        },
+        {
+          "word": " from",
+          "start": 17.11,
+          "end": 17.39,
+          "probability": 0.9984595775604248
+        },
+        {
+          "word": " Bergen",
+          "start": 17.39,
+          "end": 18.042,
+          "probability": 0.8539019525051117
+        },
+        {
+          "word": " in",
+          "start": 18.273,
+          "end": 18.44,
+          "probability": 0.6184216737747192
+        },
+        {
+          "word": " Norway.",
+          "start": 18.44,
+          "end": 19.135,
+          "probability": 0.9960471987724304
+        }
+      ]
+    },
+    {
+      "start": 19.875,
+      "end": 26.459,
+      "text": " I want to be a gingerbread artist when I'm older because I like art and I love cooking.",
+      "words": [
+        {
+          "word": " I",
+          "start": 19.875,
+          "end": 20.1,
+          "probability": 0.9969454407691956
+        },
+        {
+          "word": " want",
+          "start": 20.1,
+          "end": 20.37,
+          "probability": 0.9985719919204712
+        },
+        {
+          "word": " to",
+          "start": 20.37,
+          "end": 20.51,
+          "probability": 0.9983919262886047
+        },
+        {
+          "word": " be",
+          "start": 20.51,
+          "end": 20.68,
+          "probability": 0.9992499947547913
+        },
+        {
+          "word": " a",
+          "start": 20.68,
+          "end": 20.83,
+          "probability": 0.9984593391418457
+        },
+        {
+          "word": " gingerbread",
+          "start": 20.83,
+          "end": 21.63,
+          "probability": 0.9065611064434052
+        },
+        {
+          "word": " artist",
+          "start": 21.63,
+          "end": 22.09,
+          "probability": 0.9984909296035767
+        },
+        {
+          "word": " when",
+          "start": 22.09,
+          "end": 22.32,
+          "probability": 0.9833143949508667
+        },
+        {
+          "word": " I'm",
+          "start": 22.32,
+          "end": 22.55,
+          "probability": 0.9911918342113495
+        },
+        {
+          "word": " older",
+          "start": 22.55,
+          "end": 23.022,
+          "probability": 0.9988670349121094
+        },
+        {
+          "word": " because",
+          "start": 23.383,
+          "end": 23.74,
+          "probability": 0.8137378096580505
+        },
+        {
+          "word": " I",
+          "start": 23.74,
+          "end": 23.89,
+          "probability": 0.9991409778594971
+        },
+        {
+          "word": " like",
+          "start": 23.89,
+          "end": 24.205,
+          "probability": 0.9991673231124878
+        },
+        {
+          "word": " art",
+          "start": 24.375,
+          "end": 24.728,
+          "probability": 0.9930229187011719
+        },
+        {
+          "word": " and",
+          "start": 24.961,
+          "end": 25.19,
+          "probability": 0.9297047853469849
+        },
+        {
+          "word": " I",
+          "start": 25.19,
+          "end": 25.39,
+          "probability": 0.9963417649269104
+        },
+        {
+          "word": " love",
+          "start": 25.39,
+          "end": 25.86,
+          "probability": 0.9915205836296082
+        },
+        {
+          "word": " cooking.",
+          "start": 25.86,
+          "end": 26.459,
+          "probability": 0.9984517097473145
+        }
+      ]
+    },
+    {
+      "start": 27.152,
+      "end": 29.268,
+      "text": " Gingerbread is a type of cookie.",
+      "words": [
+        {
+          "word": " Gingerbread",
+          "start": 27.152,
+          "end": 27.92,
+          "probability": 0.9919469952583313
+        },
+        {
+          "word": " is",
+          "start": 27.92,
+          "end": 28.11,
+          "probability": 0.9983980059623718
+        },
+        {
+          "word": " a",
+          "start": 28.11,
+          "end": 28.22,
+          "probability": 0.9961562752723694
+        },
+        {
+          "word": " type",
+          "start": 28.22,
+          "end": 28.55,
+          "probability": 0.9991087317466736
+        },
+        {
+          "word": " of",
+          "start": 28.55,
+          "end": 28.69,
+          "probability": 0.9992722868919373
+        },
+        {
+          "word": " cookie.",
+          "start": 28.69,
+          "end": 29.268,
+          "probability": 0.9848008155822754
+        }
+      ]
+    },
+    {
+      "start": 29.865,
+      "end": 33.951,
+      "text": " It's good for art because you can cut it into different shapes.",
+      "words": [
+        {
+          "word": " It's",
+          "start": 29.865,
+          "end": 30.13,
+          "probability": 0.5453466176986694
+        },
+        {
+          "word": " good",
+          "start": 30.13,
+          "end": 30.43,
+          "probability": 0.9634385108947754
+        },
+        {
+          "word": " for",
+          "start": 30.43,
+          "end": 30.71,
+          "probability": 0.9960857629776001
+        },
+        {
+          "word": " art",
+          "start": 30.71,
+          "end": 31.07,
+          "probability": 0.9587599635124207
+        },
+        {
+          "word": " because",
+          "start": 31.07,
+          "end": 31.54,
+          "probability": 0.9330913424491882
+        },
+        {
+          "word": " you",
+          "start": 31.54,
+          "end": 31.74,
+          "probability": 0.995313286781311
+        },
+        {
+          "word": " can",
+          "start": 31.74,
+          "end": 31.96,
+          "probability": 0.9939874410629272
+        },
+        {
+          "word": " cut",
+          "start": 31.96,
+          "end": 32.29,
+          "probability": 0.9972366094589233
+        },
+        {
+          "word": " it",
+          "start": 32.29,
+          "end": 32.49,
+          "probability": 0.9927446842193604
+        },
+        {
+          "word": " into",
+          "start": 32.49,
+          "end": 32.81,
+          "probability": 0.9938124418258667
+        },
+        {
+          "word": " different",
+          "start": 32.81,
+          "end": 33.26,
+          "probability": 0.99644535779953
+        },
+        {
+          "word": " shapes.",
+          "start": 33.26,
+          "end": 33.951,
+          "probability": 0.9983914494514465
+        }
+      ]
+    },
+    {
+      "start": 34.813,
+      "end": 37.971,
+      "text": " I like making gingerbread houses the most.",
+      "words": [
+        {
+          "word": " I",
+          "start": 34.813,
+          "end": 35.02,
+          "probability": 0.9542604684829712
+        },
+        {
+          "word": " like",
+          "start": 35.02,
+          "end": 35.3,
+          "probability": 0.9950355291366577
+        },
+        {
+          "word": " making",
+          "start": 35.3,
+          "end": 35.75,
+          "probability": 0.997515082359314
+        },
+        {
+          "word": " gingerbread",
+          "start": 35.75,
+          "end": 36.52,
+          "probability": 0.9703938663005829
+        },
+        {
+          "word": " houses",
+          "start": 36.52,
+          "end": 37.17,
+          "probability": 0.988956868648529
+        },
+        {
+          "word": " the",
+          "start": 37.17,
+          "end": 37.37,
+          "probability": 0.983032763004303
+        },
+        {
+          "word": " most.",
+          "start": 37.37,
+          "end": 37.971,
+          "probability": 0.9972921013832092
+        }
+      ]
+    },
+    {
+      "start": 38.537,
+      "end": 39.909,
+      "text": " They're like a puzzle.",
+      "words": [
+        {
+          "word": " They're",
+          "start": 38.537,
+          "end": 38.77,
+          "probability": 0.9838997423648834
+        },
+        {
+          "word": " like",
+          "start": 38.77,
+          "end": 39.06,
+          "probability": 0.997641921043396
+        },
+        {
+          "word": " a",
+          "start": 39.06,
+          "end": 39.19,
+          "probability": 0.993638813495636
+        },
+        {
+          "word": " puzzle.",
+          "start": 39.19,
+          "end": 39.909,
+          "probability": 0.9830532670021057
+        }
+      ]
+    },
+    {
+      "start": 40.696,
+      "end": 44.901,
+      "text": " You cut the gingerbread into pieces and bake them in the oven.",
+      "words": [
+        {
+          "word": " You",
+          "start": 40.696,
+          "end": 40.86,
+          "probability": 0.9868669509887695
+        },
+        {
+          "word": " cut",
+          "start": 40.86,
+          "end": 41.22,
+          "probability": 0.9966663718223572
+        },
+        {
+          "word": " the",
+          "start": 41.22,
+          "end": 41.41,
+          "probability": 0.9972068667411804
+        },
+        {
+          "word": " gingerbread",
+          "start": 41.41,
+          "end": 42.13,
+          "probability": 0.9968730211257935
+        },
+        {
+          "word": " into",
+          "start": 42.13,
+          "end": 42.42,
+          "probability": 0.9985615611076355
+        },
+        {
+          "word": " pieces",
+          "start": 42.42,
+          "end": 43.23,
+          "probability": 0.9944748282432556
+        },
+        {
+          "word": " and",
+          "start": 43.384,
+          "end": 43.58,
+          "probability": 0.9172872304916382
+        },
+        {
+          "word": " bake",
+          "start": 43.58,
+          "end": 43.91,
+          "probability": 0.9926828742027283
+        },
+        {
+          "word": " them",
+          "start": 43.91,
+          "end": 44.11,
+          "probability": 0.9982689619064331
+        },
+        {
+          "word": " in",
+          "start": 44.11,
+          "end": 44.24,
+          "probability": 0.9969723224639893
+        },
+        {
+          "word": " the",
+          "start": 44.24,
+          "end": 44.46,
+          "probability": 0.9943948984146118
+        },
+        {
+          "word": " oven.",
+          "start": 44.46,
+          "end": 44.901,
+          "probability": 0.9998509883880615
+        }
+      ]
+    },
+    {
+      "start": 45.469,
+      "end": 50.025,
+      "text": " Then you put the pieces together and decorate the house with candy.",
+      "words": [
+        {
+          "word": " Then",
+          "start": 45.469,
+          "end": 45.76,
+          "probability": 0.9953866600990295
+        },
+        {
+          "word": " you",
+          "start": 45.76,
+          "end": 46.0,
+          "probability": 0.9154271483421326
+        },
+        {
+          "word": " put",
+          "start": 46.0,
+          "end": 46.28,
+          "probability": 0.9976717829704285
+        },
+        {
+          "word": " the",
+          "start": 46.28,
+          "end": 46.43,
+          "probability": 0.9985458850860596
+        },
+        {
+          "word": " pieces",
+          "start": 46.43,
+          "end": 46.93,
+          "probability": 0.9965656399726868
+        },
+        {
+          "word": " together",
+          "start": 46.93,
+          "end": 47.638,
+          "probability": 0.9995991587638855
+        },
+        {
+          "word": " and",
+          "start": 47.816,
+          "end": 48.01,
+          "probability": 0.9706413745880127
+        },
+        {
+          "word": " decorate",
+          "start": 48.01,
+          "end": 48.64,
+          "probability": 0.9932014346122742
+        },
+        {
+          "word": " the",
+          "start": 48.64,
+          "end": 48.8,
+          "probability": 0.9995482563972473
+        },
+        {
+          "word": " house",
+          "start": 48.8,
+          "end": 49.14,
+          "probability": 0.9956976175308228
+        },
+        {
+          "word": " with",
+          "start": 49.14,
+          "end": 49.36,
+          "probability": 0.9993047714233398
+        },
+        {
+          "word": " candy.",
+          "start": 49.36,
+          "end": 50.025,
+          "probability": 0.9866210222244263
+        }
+      ]
+    },
+    {
+      "start": 50.817,
+      "end": 54.096,
+      "text": " My mom wanted me to make this house for her birthday.",
+      "words": [
+        {
+          "word": " My",
+          "start": 50.817,
+          "end": 51.06,
+          "probability": 0.9900813698768616
+        },
+        {
+          "word": " mom",
+          "start": 51.06,
+          "end": 51.4,
+          "probability": 0.9588948488235474
+        },
+        {
+          "word": " wanted",
+          "start": 51.4,
+          "end": 51.83,
+          "probability": 0.9979335069656372
+        },
+        {
+          "word": " me",
+          "start": 51.83,
+          "end": 52.01,
+          "probability": 0.9968234300613403
+        },
+        {
+          "word": " to",
+          "start": 52.01,
+          "end": 52.19,
+          "probability": 0.9988301396369934
+        },
+        {
+          "word": " make",
+          "start": 52.19,
+          "end": 52.46,
+          "probability": 0.9986488223075867
+        },
+        {
+          "word": " this",
+          "start": 52.46,
+          "end": 52.68,
+          "probability": 0.9970254302024841
+        },
+        {
+          "word": " house",
+          "start": 52.68,
+          "end": 53.01,
+          "probability": 0.9958171248435974
+        },
+        {
+          "word": " for",
+          "start": 53.01,
+          "end": 53.2,
+          "probability": 0.9992088675498962
+        },
+        {
+          "word": " her",
+          "start": 53.2,
+          "end": 53.39,
+          "probability": 0.999119222164154
+        },
+        {
+          "word": " birthday.",
+          "start": 53.39,
+          "end": 54.096,
+          "probability": 0.9958403706550598
+        }
+      ]
+    },
+    {
+      "start": 54.941,
+      "end": 59.101,
+      "text": " My town, Bergen, is famous for its gingerbread art.",
+      "words": [
+        {
+          "word": " My",
+          "start": 54.941,
+          "end": 55.17,
+          "probability": 0.5479994416236877
+        },
+        {
+          "word": " town,",
+          "start": 55.17,
+          "end": 55.782,
+          "probability": 0.9621675610542297
+        },
+        {
+          "word": " Bergen,",
+          "start": 55.913,
+          "end": 56.42,
+          "probability": 0.8877224922180176
+        },
+        {
+          "word": " is",
+          "start": 56.705,
+          "end": 56.935,
+          "probability": 0.9953218102455139
+        },
+        {
+          "word": " famous",
+          "start": 57.085,
+          "end": 57.64,
+          "probability": 0.997634768486023
+        },
+        {
+          "word": " for",
+          "start": 57.64,
+          "end": 57.85,
+          "probability": 0.9979788661003113
+        },
+        {
+          "word": " its",
+          "start": 57.85,
+          "end": 58.04,
+          "probability": 0.9455556869506836
+        },
+        {
+          "word": " gingerbread",
+          "start": 58.04,
+          "end": 58.73,
+          "probability": 0.937476634979248
+        },
+        {
+          "word": " art.",
+          "start": 58.73,
+          "end": 59.101,
+          "probability": 0.9969670176506042
+        }
+      ]
+    },
+    {
+      "start": 59.741,
+      "end": 64.72,
+      "text": " Every December we make the biggest gingerbread town in the world.",
+      "words": [
+        {
+          "word": " Every",
+          "start": 59.741,
+          "end": 60.1,
+          "probability": 0.9942073822021484
+        },
+        {
+          "word": " December",
+          "start": 60.1,
+          "end": 60.838,
+          "probability": 0.9923575520515442
+        },
+        {
+          "word": " we",
+          "start": 61.124,
+          "end": 61.51,
+          "probability": 0.20494097471237183
+        },
+        {
+          "word": " make",
+          "start": 61.51,
+          "end": 61.82,
+          "probability": 0.9978901743888855
+        },
+        {
+          "word": " the",
+          "start": 61.82,
+          "end": 62.004,
+          "probability": 0.9980296492576599
+        },
+        {
+          "word": " biggest",
+          "start": 62.141,
+          "end": 62.58,
+          "probability": 0.994176983833313
+        },
+        {
+          "word": " gingerbread",
+          "start": 62.58,
+          "end": 63.31,
+          "probability": 0.977364182472229
+        },
+        {
+          "word": " town",
+          "start": 63.31,
+          "end": 63.75,
+          "probability": 0.9973635077476501
+        },
+        {
+          "word": " in",
+          "start": 63.75,
+          "end": 63.88,
+          "probability": 0.9982638955116272
+        },
+        {
+          "word": " the",
+          "start": 63.88,
+          "end": 64.08,
+          "probability": 0.9987769722938538
+        },
+        {
+          "word": " world.",
+          "start": 64.08,
+          "end": 64.72,
+          "probability": 0.9975742697715759
+        }
+      ]
+    },
+    {
+      "start": 65.272,
+      "end": 69.097,
+      "text": " There are houses, trains, boats and cars.",
+      "words": [
+        {
+          "word": " There",
+          "start": 65.272,
+          "end": 65.45,
+          "probability": 0.996885359287262
+        },
+        {
+          "word": " are",
+          "start": 65.45,
+          "end": 65.65,
+          "probability": 0.9969899654388428
+        },
+        {
+          "word": " houses,",
+          "start": 65.65,
+          "end": 66.405,
+          "probability": 0.9925124645233154
+        },
+        {
+          "word": " trains,",
+          "start": 66.718,
+          "end": 67.358,
+          "probability": 0.9952123165130615
+        },
+        {
+          "word": " boats",
+          "start": 67.678,
+          "end": 68.11,
+          "probability": 0.9884725213050842
+        },
+        {
+          "word": " and",
+          "start": 68.11,
+          "end": 68.37,
+          "probability": 0.6046980619430542
+        },
+        {
+          "word": " cars.",
+          "start": 68.37,
+          "end": 69.097,
+          "probability": 0.9968229532241821
+        }
+      ]
+    },
+    {
+      "start": 69.756,
+      "end": 72.964,
+      "text": " This year my class made a gingerbread boat.",
+      "words": [
+        {
+          "word": " This",
+          "start": 69.756,
+          "end": 70.0,
+          "probability": 0.99578458070755
+        },
+        {
+          "word": " year",
+          "start": 70.0,
+          "end": 70.43,
+          "probability": 0.9990671277046204
+        },
+        {
+          "word": " my",
+          "start": 70.75,
+          "end": 70.97,
+          "probability": 0.4430188238620758
+        },
+        {
+          "word": " class",
+          "start": 70.97,
+          "end": 71.46,
+          "probability": 0.9706717133522034
+        },
+        {
+          "word": " made",
+          "start": 71.46,
+          "end": 71.72,
+          "probability": 0.8212975859642029
+        },
+        {
+          "word": " a",
+          "start": 71.72,
+          "end": 71.81,
+          "probability": 0.9951614737510681
+        },
+        {
+          "word": " gingerbread",
+          "start": 71.81,
+          "end": 72.49,
+          "probability": 0.982498437166214
+        },
+        {
+          "word": " boat.",
+          "start": 72.49,
+          "end": 72.964,
+          "probability": 0.9935751557350159
+        }
+      ]
+    },
+    {
+      "start": 73.461,
+      "end": 75.159,
+      "text": " Come and visit someday.",
+      "words": [
+        {
+          "word": " Come",
+          "start": 73.461,
+          "end": 73.74,
+          "probability": 0.9683637619018555
+        },
+        {
+          "word": " and",
+          "start": 73.74,
+          "end": 73.91,
+          "probability": 0.966632604598999
+        },
+        {
+          "word": " visit",
+          "start": 73.91,
+          "end": 74.36,
+          "probability": 0.9993287324905396
+        },
+        {
+          "word": " someday.",
+          "start": 74.36,
+          "end": 75.159,
+          "probability": 0.7869682908058167
+        }
+      ]
+    }
+  ]
+}

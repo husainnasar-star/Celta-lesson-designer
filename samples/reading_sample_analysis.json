@@ -1,0 +1,1554 @@
+{
+"paras": [
+{
+"sents": [
+{
+"tokens": [
+{
+"t": "My",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "name",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "is",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "Talia",
+"ws": " ",
+"pos": "PROPN"
+},
+{
+"t": "Asp",
+"ws": "",
+"pos": "PROPN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "and",
+"ws": " ",
+"pos": "CCONJ"
+},
+{
+"t": "I",
+"ws": "",
+"pos": "PRON"
+},
+{
+"t": "'m",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "from",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "Bergen",
+"ws": "",
+"pos": "PROPN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "in",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "Norway",
+"ws": "",
+"pos": "PROPN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+6,
+12
+],
+"phrases": [
+{
+"s": 0,
+"e": 2,
+"type": "NP"
+},
+{
+"s": 2,
+"e": 3,
+"type": "VP"
+},
+{
+"s": 3,
+"e": 5,
+"type": "NP"
+},
+{
+"s": 7,
+"e": 8,
+"type": "NP"
+},
+{
+"s": 8,
+"e": 9,
+"type": "VP"
+},
+{
+"s": 9,
+"e": 11,
+"type": "PP"
+},
+{
+"s": 10,
+"e": 11,
+"type": "NP"
+},
+{
+"s": 12,
+"e": 14,
+"type": "PP"
+},
+{
+"s": 13,
+"e": 14,
+"type": "NP"
+}
+],
+"clauses": [
+{
+"s": 6,
+"e": 14,
+"type": "coord",
+"link": 6
+}
+],
+"links": [
+{
+"i": 6,
+"role": "add"
+}
+]
+},
+{
+"tokens": [
+{
+"t": "I",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "want",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "to",
+"ws": " ",
+"pos": "PART"
+},
+{
+"t": "be",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "a",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "gingerbread",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "artist",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "when",
+"ws": " ",
+"pos": "SCONJ"
+},
+{
+"t": "I",
+"ws": "",
+"pos": "PRON"
+},
+{
+"t": "'m",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "older",
+"ws": " ",
+"pos": "ADJ"
+},
+{
+"t": "because",
+"ws": " ",
+"pos": "SCONJ"
+},
+{
+"t": "I",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "like",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "art",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "and",
+"ws": " ",
+"pos": "CCONJ"
+},
+{
+"t": "I",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "love",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "cooking",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+7,
+11,
+15
+],
+"phrases": [
+{
+"s": 0,
+"e": 1,
+"type": "NP"
+},
+{
+"s": 1,
+"e": 2,
+"type": "VP"
+},
+{
+"s": 2,
+"e": 4,
+"type": "VP"
+},
+{
+"s": 4,
+"e": 7,
+"type": "NP"
+},
+{
+"s": 8,
+"e": 9,
+"type": "NP"
+},
+{
+"s": 9,
+"e": 10,
+"type": "VP"
+},
+{
+"s": 10,
+"e": 11,
+"type": "ADJP"
+},
+{
+"s": 12,
+"e": 13,
+"type": "NP"
+},
+{
+"s": 13,
+"e": 14,
+"type": "VP"
+},
+{
+"s": 14,
+"e": 15,
+"type": "NP"
+},
+{
+"s": 16,
+"e": 17,
+"type": "NP"
+},
+{
+"s": 17,
+"e": 18,
+"type": "VP"
+},
+{
+"s": 18,
+"e": 19,
+"type": "NP"
+}
+],
+"clauses": [
+{
+"s": 7,
+"e": 11,
+"type": "time",
+"link": 7
+},
+{
+"s": 11,
+"e": 19,
+"type": "reason",
+"link": 11
+},
+{
+"s": 15,
+"e": 19,
+"type": "coord",
+"link": 15
+}
+],
+"links": [
+{
+"i": 7,
+"role": "time"
+},
+{
+"i": 11,
+"role": "reason"
+},
+{
+"i": 15,
+"role": "add"
+}
+]
+},
+{
+"tokens": [
+{
+"t": "Gingerbread",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "is",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "a",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "type",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "of",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "cookie",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0
+],
+"phrases": [
+{
+"s": 0,
+"e": 1,
+"type": "NP"
+},
+{
+"s": 1,
+"e": 2,
+"type": "VP"
+},
+{
+"s": 2,
+"e": 4,
+"type": "NP"
+},
+{
+"s": 4,
+"e": 6,
+"type": "PP"
+},
+{
+"s": 5,
+"e": 6,
+"type": "NP"
+}
+],
+"clauses": [],
+"links": []
+},
+{
+"tokens": [
+{
+"t": "It",
+"ws": "",
+"pos": "PRON"
+},
+{
+"t": "'s",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "good",
+"ws": " ",
+"pos": "ADJ"
+},
+{
+"t": "for",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "art",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "because",
+"ws": " ",
+"pos": "SCONJ"
+},
+{
+"t": "you",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "can",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "cut",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "it",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "into",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "different",
+"ws": " ",
+"pos": "ADJ"
+},
+{
+"t": "shapes",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+5,
+10
+],
+"phrases": [
+{
+"s": 0,
+"e": 1,
+"type": "NP"
+},
+{
+"s": 1,
+"e": 2,
+"type": "VP"
+},
+{
+"s": 2,
+"e": 3,
+"type": "ADJP"
+},
+{
+"s": 3,
+"e": 5,
+"type": "PP"
+},
+{
+"s": 4,
+"e": 5,
+"type": "NP"
+},
+{
+"s": 6,
+"e": 7,
+"type": "NP"
+},
+{
+"s": 7,
+"e": 9,
+"type": "VP"
+},
+{
+"s": 9,
+"e": 10,
+"type": "NP"
+},
+{
+"s": 10,
+"e": 13,
+"type": "PP"
+},
+{
+"s": 11,
+"e": 13,
+"type": "NP"
+}
+],
+"clauses": [
+{
+"s": 5,
+"e": 13,
+"type": "reason",
+"link": 5
+}
+],
+"links": [
+{
+"i": 5,
+"role": "reason"
+}
+]
+}
+]
+},
+{
+"sents": [
+{
+"tokens": [
+{
+"t": "I",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "like",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "making",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "gingerbread",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "houses",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "the",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "most",
+"ws": "",
+"pos": "ADJ"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0
+],
+"phrases": [
+{
+"s": 0,
+"e": 1,
+"type": "NP"
+},
+{
+"s": 1,
+"e": 2,
+"type": "VP"
+},
+{
+"s": 2,
+"e": 3,
+"type": "VP"
+},
+{
+"s": 3,
+"e": 5,
+"type": "NP"
+}
+],
+"clauses": [],
+"links": []
+},
+{
+"tokens": [
+{
+"t": "They",
+"ws": "",
+"pos": "PRON"
+},
+{
+"t": "'re",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "like",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "a",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "puzzle",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0
+],
+"phrases": [
+{
+"s": 0,
+"e": 1,
+"type": "NP"
+},
+{
+"s": 1,
+"e": 2,
+"type": "VP"
+},
+{
+"s": 2,
+"e": 5,
+"type": "PP"
+},
+{
+"s": 3,
+"e": 5,
+"type": "NP"
+}
+],
+"clauses": [],
+"links": []
+},
+{
+"tokens": [
+{
+"t": "You",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "cut",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "the",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "gingerbread",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "into",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "pieces",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "and",
+"ws": " ",
+"pos": "CCONJ"
+},
+{
+"t": "bake",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "them",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "in",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "the",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "oven",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+4,
+6,
+9
+],
+"phrases": [
+{
+"s": 0,
+"e": 1,
+"type": "NP"
+},
+{
+"s": 1,
+"e": 2,
+"type": "VP"
+},
+{
+"s": 2,
+"e": 4,
+"type": "NP"
+},
+{
+"s": 4,
+"e": 6,
+"type": "PP"
+},
+{
+"s": 5,
+"e": 6,
+"type": "NP"
+},
+{
+"s": 7,
+"e": 8,
+"type": "VP"
+},
+{
+"s": 8,
+"e": 9,
+"type": "NP"
+},
+{
+"s": 9,
+"e": 12,
+"type": "PP"
+},
+{
+"s": 10,
+"e": 12,
+"type": "NP"
+}
+],
+"clauses": [
+{
+"s": 6,
+"e": 12,
+"type": "coord",
+"link": 6
+}
+],
+"links": [
+{
+"i": 6,
+"role": "add"
+}
+]
+},
+{
+"tokens": [
+{
+"t": "Then",
+"ws": " ",
+"pos": "ADV"
+},
+{
+"t": "you",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "put",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "the",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "pieces",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "together",
+"ws": " ",
+"pos": "ADV"
+},
+{
+"t": "and",
+"ws": " ",
+"pos": "CCONJ"
+},
+{
+"t": "decorate",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "the",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "house",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "with",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "candy",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+6,
+10
+],
+"phrases": [
+{
+"s": 0,
+"e": 1,
+"type": "ADVP"
+},
+{
+"s": 1,
+"e": 2,
+"type": "NP"
+},
+{
+"s": 2,
+"e": 3,
+"type": "VP"
+},
+{
+"s": 3,
+"e": 5,
+"type": "NP"
+},
+{
+"s": 5,
+"e": 6,
+"type": "ADVP"
+},
+{
+"s": 7,
+"e": 8,
+"type": "VP"
+},
+{
+"s": 8,
+"e": 10,
+"type": "NP"
+},
+{
+"s": 10,
+"e": 12,
+"type": "PP"
+},
+{
+"s": 11,
+"e": 12,
+"type": "NP"
+}
+],
+"clauses": [
+{
+"s": 6,
+"e": 12,
+"type": "coord",
+"link": 6
+}
+],
+"links": [
+{
+"i": 0,
+"role": "sequence"
+},
+{
+"i": 6,
+"role": "add"
+}
+]
+},
+{
+"tokens": [
+{
+"t": "My",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "mom",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "wanted",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "me",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "to",
+"ws": " ",
+"pos": "PART"
+},
+{
+"t": "make",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "this",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "house",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "for",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "her",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "birthday",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+8
+],
+"phrases": [
+{
+"s": 0,
+"e": 2,
+"type": "NP"
+},
+{
+"s": 2,
+"e": 3,
+"type": "VP"
+},
+{
+"s": 3,
+"e": 4,
+"type": "NP"
+},
+{
+"s": 4,
+"e": 6,
+"type": "VP"
+},
+{
+"s": 6,
+"e": 8,
+"type": "NP"
+},
+{
+"s": 8,
+"e": 11,
+"type": "PP"
+},
+{
+"s": 9,
+"e": 11,
+"type": "NP"
+}
+],
+"clauses": [],
+"links": []
+}
+]
+},
+{
+"sents": [
+{
+"tokens": [
+{
+"t": "My",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "town",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "Bergen",
+"ws": "",
+"pos": "PROPN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "is",
+"ws": " ",
+"pos": "AUX"
+},
+{
+"t": "famous",
+"ws": " ",
+"pos": "ADJ"
+},
+{
+"t": "for",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "its",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "gingerbread",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "art",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+5
+],
+"phrases": [
+{
+"s": 0,
+"e": 2,
+"type": "NP"
+},
+{
+"s": 3,
+"e": 4,
+"type": "NP"
+},
+{
+"s": 5,
+"e": 6,
+"type": "VP"
+},
+{
+"s": 6,
+"e": 7,
+"type": "ADJP"
+},
+{
+"s": 7,
+"e": 11,
+"type": "PP"
+},
+{
+"s": 8,
+"e": 11,
+"type": "NP"
+}
+],
+"clauses": [],
+"links": []
+},
+{
+"tokens": [
+{
+"t": "Every",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "December",
+"ws": "",
+"pos": "PROPN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "we",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "make",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "the",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "biggest",
+"ws": " ",
+"pos": "ADJ"
+},
+{
+"t": "gingerbread",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "town",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "in",
+"ws": " ",
+"pos": "ADP"
+},
+{
+"t": "the",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "world",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+3,
+9
+],
+"phrases": [
+{
+"s": 0,
+"e": 2,
+"type": "NP"
+},
+{
+"s": 3,
+"e": 4,
+"type": "NP"
+},
+{
+"s": 4,
+"e": 5,
+"type": "VP"
+},
+{
+"s": 5,
+"e": 9,
+"type": "NP"
+},
+{
+"s": 9,
+"e": 12,
+"type": "PP"
+},
+{
+"s": 10,
+"e": 12,
+"type": "NP"
+}
+],
+"clauses": [],
+"links": []
+},
+{
+"tokens": [
+{
+"t": "There",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "are",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "houses",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "trains",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "boats",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "and",
+"ws": " ",
+"pos": "CCONJ"
+},
+{
+"t": "cars",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0
+],
+"phrases": [
+{
+"s": 1,
+"e": 2,
+"type": "VP"
+},
+{
+"s": 2,
+"e": 3,
+"type": "NP"
+},
+{
+"s": 4,
+"e": 5,
+"type": "NP"
+},
+{
+"s": 6,
+"e": 7,
+"type": "NP"
+},
+{
+"s": 9,
+"e": 10,
+"type": "NP"
+}
+],
+"clauses": [],
+"links": [
+{
+"i": 8,
+"role": "add"
+}
+]
+},
+{
+"tokens": [
+{
+"t": "This",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "year",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ",",
+"ws": " ",
+"pos": "PUNCT"
+},
+{
+"t": "my",
+"ws": " ",
+"pos": "PRON"
+},
+{
+"t": "class",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "made",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "a",
+"ws": " ",
+"pos": "DET"
+},
+{
+"t": "gingerbread",
+"ws": " ",
+"pos": "NOUN"
+},
+{
+"t": "boat",
+"ws": "",
+"pos": "NOUN"
+},
+{
+"t": ".",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0,
+3
+],
+"phrases": [
+{
+"s": 0,
+"e": 2,
+"type": "NP"
+},
+{
+"s": 3,
+"e": 5,
+"type": "NP"
+},
+{
+"s": 5,
+"e": 6,
+"type": "VP"
+},
+{
+"s": 6,
+"e": 9,
+"type": "NP"
+}
+],
+"clauses": [],
+"links": []
+},
+{
+"tokens": [
+{
+"t": "Come",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "and",
+"ws": " ",
+"pos": "CCONJ"
+},
+{
+"t": "visit",
+"ws": " ",
+"pos": "VERB"
+},
+{
+"t": "someday",
+"ws": "",
+"pos": "ADV"
+},
+{
+"t": "!",
+"ws": "",
+"pos": "PUNCT"
+}
+],
+"chunks": [
+0
+],
+"phrases": [
+{
+"s": 0,
+"e": 1,
+"type": "VP"
+},
+{
+"s": 2,
+"e": 3,
+"type": "VP"
+},
+{
+"s": 3,
+"e": 4,
+"type": "ADVP"
+}
+],
+"clauses": [
+{
+"s": 1,
+"e": 4,
+"type": "coord",
+"link": 1
+}
+],
+"links": [
+{
+"i": 1,
+"role": "add"
+}
+]
+}
+]
+}
+],
+"engine": "test (hand-made parse)"
+}

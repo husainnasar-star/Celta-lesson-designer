@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="lesson-kind" content="reading">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Reading lesson</title>
+<!-- Made with the Reading Lesson Builder. All lesson data is in the JSON block id="cfg". -->
+<style>
+:root{--ink:#1d2433;--bg:#fbf7ef;--line:#e6dccb;--mute:#6b7280;--fs:1;
+ --noun:#2563eb;--pron:#0ea5e9;--verb:#dc2626;--adj:#16a34a;--adv:#9333ea;--prep:#d97706;--det:#78716c;--conj:#db2777;--num:#0d9488;--part:#64748b;--other:#94a3b8;
+ --NP:#2563eb;--VP:#dc2626;--PP:#d97706;--ADJP:#16a34a;--ADVP:#9333ea;
+ --c-coord:#db2777;--c-reason:#d97706;--c-time:#0d9488;--c-condition:#9333ea;--c-relative:#16a34a;--c-that:#2563eb;--c-contrast:#be123c;--c-purpose:#7c3aed;--c-result:#ea580c;--c-sequence:#0891b2;--c-add:#db2777;--c-choice:#a16207}
+*{box-sizing:border-box}
+html{font-size:clamp(14px,1.3vw,26px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+header{display:flex;align-items:center;gap:.4rem;padding:.35rem .7rem;background:var(--ink);color:#fff;flex-wrap:wrap}
+header h1{font-size:1.05rem;margin:0 .5rem 0 0;max-width:20rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{border:0;border-radius:.6rem;background:#2d3750;color:#fff;min-height:2.6rem;min-width:2.6rem;padding:0 .75rem;font-weight:700;font-size:.92rem}
+.hb.on{background:#facc15;color:var(--ink)}
+.sp{flex:1}
+main{flex:1;min-height:0;overflow:auto;padding:.8rem 1.2rem 2rem}
+/* ===== RD: reading renderer styles ===== */
+.rd-legend{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:0 0 .7rem}
+.rd-chip{border:2px solid var(--c);background:#fff;color:var(--ink);border-radius:2rem;padding:.2rem .7rem;font-weight:700;font-size:.88rem;min-height:2.3rem;display:inline-flex;align-items:center;gap:.35rem}
+.rd-chip i{width:.9rem;height:.9rem;border-radius:50%;background:var(--c);display:inline-block}
+.rd-chip small{font-weight:400;color:var(--mute)}
+.rd-chip.off{opacity:.35}
+.rd-hint{font-size:.85rem;color:var(--mute)}
+.rd-text{font-size:calc(1.35rem*var(--fs));line-height:2.35;max-width:62rem}
+.rd-text p{margin:0 0 .9rem}
+.w{cursor:pointer;border-radius:.2rem}
+.w.tip{background:#fde68a}
+/* sentences */
+.rd-sn{display:block;padding:.15rem .5rem;border-radius:.6rem;margin:.15rem 0}
+.rd-sn:nth-child(odd){background:#eef2ff}.rd-sn:nth-child(even){background:#fef3c7}
+.rd-num{display:inline-flex;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem;align-items:center;justify-content:center;margin-right:.4rem;vertical-align:middle}
+.rd-first{font-weight:800;border-bottom:3px solid #16a34a}
+.rd-end{display:inline-block;color:#fff;background:#dc2626;border-radius:50%;width:1.3em;height:1.3em;line-height:1.3em;text-align:center;font-weight:800;margin-left:.1em}
+/* chunks */
+.rd-ck{border-radius:.5rem;padding:.12rem .25rem;margin:0 .05rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rd-ck:nth-of-type(odd){background:#dbeafe}.rd-ck:nth-of-type(even){background:#fce7f3}
+.rd-ck.uz{box-shadow:inset 0 -3px 0 #0d9488}
+.rd-slash{color:#9ca3af;font-weight:800;margin:0 .15rem}
+/* word types */
+.L-pos .w[data-p]{color:var(--pc);font-weight:600;border-bottom:3px solid var(--pc)}
+/* phrases */
+.rd-ph{border-bottom:3px solid var(--pc);padding-bottom:calc(var(--d)*7px);border-radius:0 0 .2rem .2rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rd-tag{font-size:.55em;font-weight:800;color:#fff;background:var(--pc);border-radius:.3rem;padding:0 .25em;vertical-align:super;margin-right:.1em;line-height:1}
+/* clauses */
+.rd-cl{border:2px dashed var(--cc);border-radius:.5rem;padding:.1rem .25rem;background:color-mix(in srgb,var(--cc) 8%,transparent);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rd-link{background:var(--cc);color:#fff;border-radius:.35rem;padding:0 .2rem;font-weight:800}
+/* focus + filter + quiz */
+.focus .rd-s{opacity:.18;transition:opacity .2s}.focus .rd-s.cur{opacity:1}
+.filt .w[data-p]:not(.keep),.filt .rd-ph:not(.keep),.filt .rd-cl:not(.keep){--pc:#d1d5db;--cc:#d1d5db}
+.filt .rd-ph:not(.keep)>.rd-tag,.filt .rd-cl:not(.keep)>.rd-tag{opacity:.25}
+.quiz .w[data-p]:not(.rev){--pc:#9ca3af}
+.quiz .rd-ph:not(.rev){--pc:#9ca3af}.quiz .rd-ph:not(.rev)>.rd-tag{visibility:hidden}
+.quiz .rd-cl:not(.rev){--cc:#9ca3af}.quiz .rd-cl:not(.rev)>.rd-tag{visibility:hidden}
+.quiz .rd-link:not(.rev){--cc:#9ca3af}
+#tip{position:fixed;z-index:80;background:var(--ink);color:#fff;border-radius:.6rem;padding:.4rem .7rem;font-size:1.05rem;max-width:24rem;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none;pointer-events:none}
+#tip b{color:#facc15}
+#tip .uzl{display:inline-block;background:#0d9488;color:#fff;border-radius:.3rem;font-size:.7em;font-weight:800;padding:0 .3em;margin-right:.3em;vertical-align:middle}
+/* ===== end RD styles ===== */
+.fnav{position:fixed;right:1rem;bottom:1rem;display:none;gap:.4rem;z-index:20}
+.focus~.fnav,.fnav.on{display:flex}
+.fnav button{border:0;border-radius:1rem;background:var(--ink);color:#fff;font-size:1.3rem;font-weight:800;min-width:4.5rem;min-height:3.4rem}
+/* Icons: Lucide (ISC License, lucide.dev), bundled for offline use */
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:0 0 auto}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;background:var(--dc,#999)}.dot.s{--dc:#1f9d55}.dot.c{--dc:#d19a00}.dot.x{--dc:#2f6fd6}.dot.o{background:none;border:2px solid currentColor}
+.uzb{display:inline-block;background:#0d9488;color:#fff;border-radius:.3rem;font-size:.72em;font-weight:800;padding:0 .3em;vertical-align:.1em}
+
+.ic-chevron-left{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m15 18-6-6 6-6%27 /%3E%3C/svg%3E")}
+.ic-chevron-right{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m9 18 6-6-6-6%27 /%3E%3C/svg%3E")}
+.ic-crosshair{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27 /%3E %3Cline x1=%2722%27 x2=%2718%27 y1=%2712%27 y2=%2712%27 /%3E %3Cline x1=%276%27 x2=%272%27 y1=%2712%27 y2=%2712%27 /%3E %3Cline x1=%2712%27 x2=%2712%27 y1=%276%27 y2=%272%27 /%3E %3Cline x1=%2712%27 x2=%2712%27 y1=%2722%27 y2=%2718%27 /%3E%3C/svg%3E")}
+.ic-eye-off{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49%27 /%3E %3Cpath d=%27M14.084 14.158a3 3 0 0 1-4.242-4.242%27 /%3E %3Cpath d=%27M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143%27 /%3E %3Cpath d=%27m2 2 20 20%27 /%3E%3C/svg%3E")}
+.ic-maximize{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M8 3H5a2 2 0 0 0-2 2v3%27 /%3E %3Cpath d=%27M21 8V5a2 2 0 0 0-2-2h-3%27 /%3E %3Cpath d=%27M3 16v3a2 2 0 0 0 2 2h3%27 /%3E %3Cpath d=%27M16 21h3a2 2 0 0 0 2-2v-3%27 /%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<header>
+ <h1 id="ttl"></h1>
+ <div id="layers" style="display:flex;gap:.3rem;flex-wrap:wrap"></div>
+ <span class="sp"></span>
+ <button class="hb" data-k="focus" title="One sentence at a time"><i class="ic ic-crosshair"></i> Focus</button>
+ <button class="hb" data-k="quiz" title="Colours hidden – tap to reveal"><i class="ic ic-eye-off"></i> Quiz</button>
+ <button class="hb" data-k="fs-">A−</button><button class="hb" data-k="fs+">A+</button><button class="hb" data-k="full"><i class="ic ic-maximize"></i></button>
+</header>
+<main><div id="legend"></div><div id="text"></div></main>
+<div class="fnav" id="fnav"><button data-k="prev"><i class="ic ic-chevron-left"></i></button><button data-k="next"><i class="ic ic-chevron-right"></i></button></div>
+<div id="tip"></div>
+<script type="application/json" id="cfg">{"v": 1, "kind": "reading", "title": "EXAMPLE \u00b7 Sweet ambition", "paras": [{"sents": [{"tokens": [{"t": "My", "ws": " ", "pos": "PRON"}, {"t": "name", "ws": " ", "pos": "NOUN"}, {"t": "is", "ws": " ", "pos": "AUX"}, {"t": "Talia", "ws": " ", "pos": "PROPN"}, {"t": "Asp", "ws": "", "pos": "PROPN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "and", "ws": " ", "pos": "CCONJ"}, {"t": "I", "ws": "", "pos": "PRON"}, {"t": "'m", "ws": " ", "pos": "AUX"}, {"t": "from", "ws": " ", "pos": "ADP"}, {"t": "Bergen", "ws": "", "pos": "PROPN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "in", "ws": " ", "pos": "ADP"}, {"t": "Norway", "ws": "", "pos": "PROPN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 6, 12], "phrases": [{"s": 0, "e": 2, "type": "NP"}, {"s": 2, "e": 3, "type": "VP"}, {"s": 3, "e": 5, "type": "NP"}, {"s": 7, "e": 8, "type": "NP"}, {"s": 8, "e": 9, "type": "VP"}, {"s": 9, "e": 11, "type": "PP"}, {"s": 10, "e": 11, "type": "NP"}, {"s": 12, "e": 14, "type": "PP"}, {"s": 13, "e": 14, "type": "NP"}], "clauses": [{"s": 6, "e": 14, "type": "coord", "link": 6}], "links": [{"i": 6, "role": "add"}]}, {"tokens": [{"t": "I", "ws": " ", "pos": "PRON"}, {"t": "want", "ws": " ", "pos": "VERB"}, {"t": "to", "ws": " ", "pos": "PART"}, {"t": "be", "ws": " ", "pos": "AUX"}, {"t": "a", "ws": " ", "pos": "DET"}, {"t": "gingerbread", "ws": " ", "pos": "NOUN"}, {"t": "artist", "ws": " ", "pos": "NOUN"}, {"t": "when", "ws": " ", "pos": "SCONJ"}, {"t": "I", "ws": "", "pos": "PRON"}, {"t": "'m", "ws": " ", "pos": "AUX"}, {"t": "older", "ws": " ", "pos": "ADJ"}, {"t": "because", "ws": " ", "pos": "SCONJ"}, {"t": "I", "ws": " ", "pos": "PRON"}, {"t": "like", "ws": " ", "pos": "VERB"}, {"t": "art", "ws": " ", "pos": "NOUN"}, {"t": "and", "ws": " ", "pos": "CCONJ"}, {"t": "I", "ws": " ", "pos": "PRON"}, {"t": "love", "ws": " ", "pos": "VERB"}, {"t": "cooking", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 7, 11, 15], "phrases": [{"s": 0, "e": 1, "type": "NP"}, {"s": 1, "e": 2, "type": "VP"}, {"s": 2, "e": 4, "type": "VP"}, {"s": 4, "e": 7, "type": "NP"}, {"s": 8, "e": 9, "type": "NP"}, {"s": 9, "e": 10, "type": "VP"}, {"s": 10, "e": 11, "type": "ADJP"}, {"s": 12, "e": 13, "type": "NP"}, {"s": 13, "e": 14, "type": "VP"}, {"s": 14, "e": 15, "type": "NP"}, {"s": 16, "e": 17, "type": "NP"}, {"s": 17, "e": 18, "type": "VP"}, {"s": 18, "e": 19, "type": "NP"}], "clauses": [{"s": 7, "e": 11, "type": "time", "link": 7}, {"s": 11, "e": 19, "type": "reason", "link": 11}, {"s": 15, "e": 19, "type": "coord", "link": 15}], "links": [{"i": 7, "role": "time"}, {"i": 11, "role": "reason"}, {"i": 15, "role": "add"}]}, {"tokens": [{"t": "Gingerbread", "ws": " ", "pos": "NOUN"}, {"t": "is", "ws": " ", "pos": "AUX"}, {"t": "a", "ws": " ", "pos": "DET"}, {"t": "type", "ws": " ", "pos": "NOUN"}, {"t": "of", "ws": " ", "pos": "ADP"}, {"t": "cookie", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0], "phrases": [{"s": 0, "e": 1, "type": "NP"}, {"s": 1, "e": 2, "type": "VP"}, {"s": 2, "e": 4, "type": "NP"}, {"s": 4, "e": 6, "type": "PP"}, {"s": 5, "e": 6, "type": "NP"}], "clauses": [], "links": []}, {"tokens": [{"t": "It", "ws": "", "pos": "PRON"}, {"t": "'s", "ws": " ", "pos": "AUX"}, {"t": "good", "ws": " ", "pos": "ADJ"}, {"t": "for", "ws": " ", "pos": "ADP"}, {"t": "art", "ws": " ", "pos": "NOUN"}, {"t": "because", "ws": " ", "pos": "SCONJ"}, {"t": "you", "ws": " ", "pos": "PRON"}, {"t": "can", "ws": " ", "pos": "AUX"}, {"t": "cut", "ws": " ", "pos": "VERB"}, {"t": "it", "ws": " ", "pos": "PRON"}, {"t": "into", "ws": " ", "pos": "ADP"}, {"t": "different", "ws": " ", "pos": "ADJ"}, {"t": "shapes", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 5, 10], "phrases": [{"s": 0, "e": 1, "type": "NP"}, {"s": 1, "e": 2, "type": "VP"}, {"s": 2, "e": 3, "type": "ADJP"}, {"s": 3, "e": 5, "type": "PP"}, {"s": 4, "e": 5, "type": "NP"}, {"s": 6, "e": 7, "type": "NP"}, {"s": 7, "e": 9, "type": "VP"}, {"s": 9, "e": 10, "type": "NP"}, {"s": 10, "e": 13, "type": "PP"}, {"s": 11, "e": 13, "type": "NP"}], "clauses": [{"s": 5, "e": 13, "type": "reason", "link": 5}], "links": [{"i": 5, "role": "reason"}]}]}, {"sents": [{"tokens": [{"t": "I", "ws": " ", "pos": "PRON"}, {"t": "like", "ws": " ", "pos": "VERB"}, {"t": "making", "ws": " ", "pos": "VERB"}, {"t": "gingerbread", "ws": " ", "pos": "NOUN"}, {"t": "houses", "ws": " ", "pos": "NOUN"}, {"t": "the", "ws": " ", "pos": "DET"}, {"t": "most", "ws": "", "pos": "ADJ"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0], "phrases": [{"s": 0, "e": 1, "type": "NP"}, {"s": 1, "e": 2, "type": "VP"}, {"s": 2, "e": 3, "type": "VP"}, {"s": 3, "e": 5, "type": "NP"}], "clauses": [], "links": []}, {"tokens": [{"t": "They", "ws": "", "pos": "PRON"}, {"t": "'re", "ws": " ", "pos": "AUX"}, {"t": "like", "ws": " ", "pos": "ADP"}, {"t": "a", "ws": " ", "pos": "DET"}, {"t": "puzzle", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0], "phrases": [{"s": 0, "e": 1, "type": "NP"}, {"s": 1, "e": 2, "type": "VP"}, {"s": 2, "e": 5, "type": "PP"}, {"s": 3, "e": 5, "type": "NP"}], "clauses": [], "links": []}, {"tokens": [{"t": "You", "ws": " ", "pos": "PRON"}, {"t": "cut", "ws": " ", "pos": "VERB"}, {"t": "the", "ws": " ", "pos": "DET"}, {"t": "gingerbread", "ws": " ", "pos": "NOUN"}, {"t": "into", "ws": " ", "pos": "ADP"}, {"t": "pieces", "ws": " ", "pos": "NOUN"}, {"t": "and", "ws": " ", "pos": "CCONJ"}, {"t": "bake", "ws": " ", "pos": "VERB"}, {"t": "them", "ws": " ", "pos": "PRON"}, {"t": "in", "ws": " ", "pos": "ADP"}, {"t": "the", "ws": " ", "pos": "DET"}, {"t": "oven", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 4, 6, 9], "phrases": [{"s": 0, "e": 1, "type": "NP"}, {"s": 1, "e": 2, "type": "VP"}, {"s": 2, "e": 4, "type": "NP"}, {"s": 4, "e": 6, "type": "PP"}, {"s": 5, "e": 6, "type": "NP"}, {"s": 7, "e": 8, "type": "VP"}, {"s": 8, "e": 9, "type": "NP"}, {"s": 9, "e": 12, "type": "PP"}, {"s": 10, "e": 12, "type": "NP"}], "clauses": [{"s": 6, "e": 12, "type": "coord", "link": 6}], "links": [{"i": 6, "role": "add"}]}, {"tokens": [{"t": "Then", "ws": " ", "pos": "ADV"}, {"t": "you", "ws": " ", "pos": "PRON"}, {"t": "put", "ws": " ", "pos": "VERB"}, {"t": "the", "ws": " ", "pos": "DET"}, {"t": "pieces", "ws": " ", "pos": "NOUN"}, {"t": "together", "ws": " ", "pos": "ADV"}, {"t": "and", "ws": " ", "pos": "CCONJ"}, {"t": "decorate", "ws": " ", "pos": "VERB"}, {"t": "the", "ws": " ", "pos": "DET"}, {"t": "house", "ws": " ", "pos": "NOUN"}, {"t": "with", "ws": " ", "pos": "ADP"}, {"t": "candy", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 6, 10], "phrases": [{"s": 0, "e": 1, "type": "ADVP"}, {"s": 1, "e": 2, "type": "NP"}, {"s": 2, "e": 3, "type": "VP"}, {"s": 3, "e": 5, "type": "NP"}, {"s": 5, "e": 6, "type": "ADVP"}, {"s": 7, "e": 8, "type": "VP"}, {"s": 8, "e": 10, "type": "NP"}, {"s": 10, "e": 12, "type": "PP"}, {"s": 11, "e": 12, "type": "NP"}], "clauses": [{"s": 6, "e": 12, "type": "coord", "link": 6}], "links": [{"i": 0, "role": "sequence"}, {"i": 6, "role": "add"}]}, {"tokens": [{"t": "My", "ws": " ", "pos": "PRON"}, {"t": "mom", "ws": " ", "pos": "NOUN"}, {"t": "wanted", "ws": " ", "pos": "VERB"}, {"t": "me", "ws": " ", "pos": "PRON"}, {"t": "to", "ws": " ", "pos": "PART"}, {"t": "make", "ws": " ", "pos": "VERB"}, {"t": "this", "ws": " ", "pos": "DET"}, {"t": "house", "ws": " ", "pos": "NOUN"}, {"t": "for", "ws": " ", "pos": "ADP"}, {"t": "her", "ws": " ", "pos": "PRON"}, {"t": "birthday", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 8], "phrases": [{"s": 0, "e": 2, "type": "NP"}, {"s": 2, "e": 3, "type": "VP"}, {"s": 3, "e": 4, "type": "NP"}, {"s": 4, "e": 6, "type": "VP"}, {"s": 6, "e": 8, "type": "NP"}, {"s": 8, "e": 11, "type": "PP"}, {"s": 9, "e": 11, "type": "NP"}], "clauses": [], "links": []}]}, {"sents": [{"tokens": [{"t": "My", "ws": " ", "pos": "PRON"}, {"t": "town", "ws": "", "pos": "NOUN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "Bergen", "ws": "", "pos": "PROPN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "is", "ws": " ", "pos": "AUX"}, {"t": "famous", "ws": " ", "pos": "ADJ"}, {"t": "for", "ws": " ", "pos": "ADP"}, {"t": "its", "ws": " ", "pos": "PRON"}, {"t": "gingerbread", "ws": " ", "pos": "NOUN"}, {"t": "art", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 5], "phrases": [{"s": 0, "e": 2, "type": "NP"}, {"s": 3, "e": 4, "type": "NP"}, {"s": 5, "e": 6, "type": "VP"}, {"s": 6, "e": 7, "type": "ADJP"}, {"s": 7, "e": 11, "type": "PP"}, {"s": 8, "e": 11, "type": "NP"}], "clauses": [], "links": []}, {"tokens": [{"t": "Every", "ws": " ", "pos": "DET"}, {"t": "December", "ws": "", "pos": "PROPN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "we", "ws": " ", "pos": "PRON"}, {"t": "make", "ws": " ", "pos": "VERB"}, {"t": "the", "ws": " ", "pos": "DET"}, {"t": "biggest", "ws": " ", "pos": "ADJ"}, {"t": "gingerbread", "ws": " ", "pos": "NOUN"}, {"t": "town", "ws": " ", "pos": "NOUN"}, {"t": "in", "ws": " ", "pos": "ADP"}, {"t": "the", "ws": " ", "pos": "DET"}, {"t": "world", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 3, 9], "phrases": [{"s": 0, "e": 2, "type": "NP"}, {"s": 3, "e": 4, "type": "NP"}, {"s": 4, "e": 5, "type": "VP"}, {"s": 5, "e": 9, "type": "NP"}, {"s": 9, "e": 12, "type": "PP"}, {"s": 10, "e": 12, "type": "NP"}], "clauses": [], "links": []}, {"tokens": [{"t": "There", "ws": " ", "pos": "PRON"}, {"t": "are", "ws": " ", "pos": "VERB"}, {"t": "houses", "ws": "", "pos": "NOUN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "trains", "ws": "", "pos": "NOUN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "boats", "ws": "", "pos": "NOUN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "and", "ws": " ", "pos": "CCONJ"}, {"t": "cars", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0], "phrases": [{"s": 1, "e": 2, "type": "VP"}, {"s": 2, "e": 3, "type": "NP"}, {"s": 4, "e": 5, "type": "NP"}, {"s": 6, "e": 7, "type": "NP"}, {"s": 9, "e": 10, "type": "NP"}], "clauses": [], "links": [{"i": 8, "role": "add"}]}, {"tokens": [{"t": "This", "ws": " ", "pos": "DET"}, {"t": "year", "ws": "", "pos": "NOUN"}, {"t": ",", "ws": " ", "pos": "PUNCT"}, {"t": "my", "ws": " ", "pos": "PRON"}, {"t": "class", "ws": " ", "pos": "NOUN"}, {"t": "made", "ws": " ", "pos": "VERB"}, {"t": "a", "ws": " ", "pos": "DET"}, {"t": "gingerbread", "ws": " ", "pos": "NOUN"}, {"t": "boat", "ws": "", "pos": "NOUN"}, {"t": ".", "ws": "", "pos": "PUNCT"}], "chunks": [0, 3], "phrases": [{"s": 0, "e": 2, "type": "NP"}, {"s": 3, "e": 5, "type": "NP"}, {"s": 5, "e": 6, "type": "VP"}, {"s": 6, "e": 9, "type": "NP"}], "clauses": [], "links": []}, {"tokens": [{"t": "Come", "ws": " ", "pos": "VERB"}, {"t": "and", "ws": " ", "pos": "CCONJ"}, {"t": "visit", "ws": " ", "pos": "VERB"}, {"t": "someday", "ws": "", "pos": "ADV"}, {"t": "!", "ws": "", "pos": "PUNCT"}], "chunks": [0], "phrases": [{"s": 0, "e": 1, "type": "VP"}, {"s": 2, "e": 3, "type": "VP"}, {"s": 3, "e": 4, "type": "ADVP"}], "clauses": [{"s": 1, "e": 4, "type": "coord", "link": 1}], "links": [{"i": 1, "role": "add"}]}]}], "uz": {"0.0.0": "Mening ismim Talia Asp,", "0.0.1": "va men Bergendanman,", "0.0.2": "Norvegiyada.", "0.1.0": "Men pryanik rassomi bo'lishni xohlayman", "0.1.1": "katta bo'lganimda", "0.1.2": "chunki men san'atni yoqtiraman", "0.1.3": "va ovqat pishirishni yaxshi ko'raman.", "0.2.0": "Pryanik \u2014 pechenyening bir turi.", "0.3.0": "U san'at uchun yaxshi", "0.3.1": "chunki uni kesish mumkin", "0.3.2": "turli shakllarga.", "1.0.0": "Men pryanik uylar yasashni hammadan ko'p yoqtiraman.", "1.1.0": "Ular boshqotirmaga o'xshaydi.", "1.2.0": "Pryanikni kesasiz", "1.2.1": "bo'laklarga", "1.2.2": "va ularni pishirasiz", "1.2.3": "pechda.", "1.3.0": "Keyin bo'laklarni birlashtirasiz", "1.3.1": "va uyni bezaysiz", "1.3.2": "konfetlar bilan.", "1.4.0": "Onam mendan shu uyni yasashimni xohladi", "1.4.1": "tug'ilgan kuni uchun.", "2.0.0": "Mening shahrim Bergen", "2.0.1": "pryanik san'ati bilan mashhur.", "2.1.0": "Har dekabrda", "2.1.1": "biz eng katta pryanik shaharchasini yasaymiz", "2.1.2": "dunyodagi.", "2.2.0": "U yerda uylar, poyezdlar, qayiqlar va mashinalar bor.", "2.3.0": "Bu yil", "2.3.1": "sinfim pryanik qayiq yasadi.", "2.4.0": "Bir kun kelib ko'ring!"}, "made": "2026-12-03"}</script>
+<script>
+/* ===== RD: reading renderer engine ===== */
+const RD=(()=>{
+ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const POSG={NOUN:'noun',PROPN:'noun',PRON:'pron',VERB:'verb',AUX:'verb',ADJ:'adj',ADV:'adv',ADP:'prep',DET:'det',CCONJ:'conj',SCONJ:'conj',NUM:'num',PART:'part',INTJ:'other',X:'other',SYM:'other',PUNCT:null,SPACE:null};
+ const POSN={noun:['noun','ot'],pron:['pronoun','olmosh'],verb:['verb','fe\'l'],adj:['adjective','sifat'],adv:['adverb','ravish'],prep:['preposition','predlog'],det:['a / the / this…','artikl, aniqlovchi'],conj:['joining word','bog\'lovchi'],num:['number','son'],part:['to / \'s','yuklama'],other:['other','boshqa']};
+ const PHN={NP:['noun phrase','ot birikmasi'],VP:['verb','fe\'l'],PP:['preposition phrase','predlogli birikma'],ADJP:['adjective phrase','sifat'],ADVP:['adverb','ravish']};
+ const PHS={NP:'N',VP:'V',PP:'P',ADJP:'Adj',ADVP:'Adv'};
+ const CLN={coord:['and / but / so + clause','bog\'langan gap'],reason:['reason (because…)','sabab'],time:['time (when…)','vaqt'],condition:['condition (if…)','shart'],relative:['who / which / that…','aniqlovchi ergash gap'],that:['what someone says / thinks','to\'ldiruvchi gap'],contrast:['contrast (but / although)','zidlov'],purpose:['purpose (so that…)','maqsad'],result:['result (so)','natija'],sequence:['order (first, then…)','ketma-ketlik'],add:['adding (and)','qo\'shish'],choice:['choice (or)','tanlov']};
+ const CLS={coord:'+ clause',reason:'reason',time:'time',condition:'condition',relative:'describes',that:'says / thinks',contrast:'contrast',purpose:'purpose',result:'result',sequence:'order',add:'adding',choice:'choice'};
+ const LAYERS=[['text','Text'],['sent','Sentences'],['chunk','Chunks'],['phrase','Phrases'],['pos','Word types'],['clause','Clauses & links']];
+ const HINT={text:'Tap a word to see the Uzbek of its chunk.',sent:'Each sentence starts with a capital letter and ends with . ? or !',chunk:'Read chunk by chunk. Tap a chunk for the Uzbek.',phrase:'Words that belong together. Tap a colour below to show only that kind.',pos:'Every word has a job. Tap a colour below to find all of them.',clause:'Dashed boxes = the parts of a long sentence. Coloured words link them.'};
+ function sents(cfg){const out=[];(cfg.paras||[]).forEach((p,pi)=>p.sents.forEach((s,si)=>out.push({pi,si,s,n:out.length})));return out}
+ function chunkIdx(s,k){let c=0;for(let j=0;j<s.chunks.length;j++)if(s.chunks[j]<=k)c=j;return c}
+ function uzOf(cfg,pi,si,c){return (cfg.uz||{})[pi+'.'+si+'.'+c]||''}
+ function tokHTML(s,k,ctx){const t=s.tokens[k];const g=POSG[t.pos];return `<span class="w" data-k="${k}"${g?` data-p="${g}" style="--pc:var(--${g})"`:''}>${esc(t.t)}</span>`}
+ function nest(s,spans,open,close,ctx){/* spans: non-crossing [{s,e,...}] → nested HTML */
+  const n=s.tokens.length,sorted=spans.slice().sort((a,b)=>a.s-b.s||b.e-a.e);let h='',stack=[],j=0;
+  for(let k=0;k<n;k++){while(j<sorted.length&&sorted[j].s===k){h+=open(sorted[j]);stack.push(sorted[j]);j++}
+   h+=tokHTML(s,k,ctx);
+   while(stack.length&&stack[stack.length-1].e===k+1){stack.pop();h+=close()}
+   h+=esc(s.tokens[k].ws)}
+  while(stack.length){stack.pop();h+=close()}return h}
+ function depth(spans){spans.forEach(a=>{a._d=0});const by=spans.slice().sort((a,b)=>(a.e-a.s)-(b.e-b.s));by.forEach(a=>{by.forEach(b=>{if(b!==a&&b.s<=a.s&&b.e>=a.e&&(b.e-b.s)>(a.e-a.s))b._d=Math.max(b._d,a._d+1)})})}
+ function sentHTML(cfg,x,layer,st){const s=x.s,ctx={x};let inner='';
+  if(layer==='sent'){let h='';const n=s.tokens.length;let first=s.tokens.findIndex(t=>t.pos!=='PUNCT');
+   for(let k=0;k<n;k++){const t=s.tokens[k];let w=tokHTML(s,k);if(k===first)w=`<span class="rd-first">${w}</span>`;if(k===n-1&&/^[.?!]+$/.test(t.t))w=`<span class="rd-end">${esc(t.t)}</span>`;h+=w+esc(t.ws)}
+   return `<span class="rd-s rd-sn" data-n="${x.n}"><span class="rd-num">${x.n+1}</span>${h}</span>`}
+  if(layer==='chunk'){const b=s.chunks.concat([s.tokens.length]);for(let c=0;c<b.length-1;c++){let h='';for(let k=b[c];k<b[c+1];k++)h+=tokHTML(s,k)+(k<b[c+1]-1?esc(s.tokens[k].ws):'');
+    inner+=`<span class="rd-ck ${uzOf(cfg,x.pi,x.si,c)?'uz':''}" data-c="${c}">${h}</span>`+(c<b.length-2?`<span class="rd-slash">/</span>`:'')+' '}}
+  else if(layer==='phrase'){const sp=s.phrases.map(p=>({...p}));depth(sp);const f=st.filter;
+   inner=nest(s,sp,p=>`<span class="rd-ph ${f&&f===p.type?'keep':''}" data-t="${p.type}" style="--pc:var(--${p.type});--d:${p._d}"><span class="rd-tag">${PHS[p.type]}</span>`,()=>'</span>')}
+  else if(layer==='clause'){const L={};(s.links||[]).forEach(l=>L[l.i]=l.role);const f=st.filter;
+   const sp=s.clauses.map(c=>({...c}));let h='';const n=s.tokens.length,sorted=sp.sort((a,b)=>a.s-b.s||b.e-a.e);let stack=[],j=0;
+   for(let k=0;k<n;k++){while(j<sorted.length&&sorted[j].s===k){const c=sorted[j];h+=`<span class="rd-cl ${f&&f===c.type?'keep':''}" data-t="${c.type}" style="--cc:var(--c-${c.type})"><span class="rd-tag" style="--pc:var(--c-${c.type})">${esc(CLS[c.type]||c.type)}</span>`;stack.push(c);j++}
+    let w=tokHTML(s,k);if(L[k])w=`<span class="rd-link ${f&&f===L[k]?'keep':''}" data-t="${L[k]}" style="--cc:var(--c-${L[k]})">${w}</span>`;h+=w;
+    while(stack.length&&stack[stack.length-1].e===k+1){stack.pop();h+='</span>'}h+=esc(s.tokens[k].ws)}
+   while(stack.length){stack.pop();h+='</span>'}inner=h}
+  else{inner=s.tokens.map((t,k)=>tokHTML(s,k)+esc(t.ws)).join('')}
+  return `<span class="rd-s" data-n="${x.n}">${inner}</span> `}
+ function legend(layer,st,cfg){const chip=(key,col,name,uz)=>`<button class="rd-chip ${st.filter&&st.filter!==key?'off':''}" data-f="${key}" style="--c:${col}"><i></i>${name}<small>${uz}</small></button>`;
+  let h='';const used=new Set();const all=sents(cfg);
+  if(layer==='pos'){all.forEach(x=>x.s.tokens.forEach(t=>{const g=POSG[t.pos];if(g)used.add(g)}));h=Object.keys(POSN).filter(k=>used.has(k)).map(k=>chip(k,`var(--${k})`,POSN[k][0],POSN[k][1])).join('')}
+  else if(layer==='phrase'){all.forEach(x=>x.s.phrases.forEach(p=>used.add(p.type)));h=Object.keys(PHN).filter(k=>used.has(k)).map(k=>chip(k,`var(--${k})`,`${PHS[k]} = ${PHN[k][0]}`,PHN[k][1])).join('')}
+  else if(layer==='clause'){all.forEach(x=>{x.s.clauses.forEach(c=>used.add(c.type));(x.s.links||[]).forEach(l=>used.add(l.role))});h=Object.keys(CLN).filter(k=>used.has(k)).map(k=>chip(k,`var(--c-${k})`,CLN[k][0],CLN[k][1])).join('')}
+  return `<div class="rd-legend">${h}<span class="rd-hint">${HINT[layer]}</span></div>`}
+ function render(textEl,legendEl,cfg,st){const all=sents(cfg);let h='',pi=-1;
+  all.forEach(x=>{if(x.pi!==pi){if(pi>=0)h+='</p>';h+='<p>';pi=x.pi}h+=sentHTML(cfg,x,st.layer,st)});h+='</p>';
+  textEl.innerHTML=`<div class="rd-text L-${st.layer} ${st.filter?'filt':''}">${h}</div>`;
+  if(st.layer==='pos'&&st.filter)textEl.querySelectorAll(`.w[data-p="${st.filter}"]`).forEach(w=>w.classList.add('keep'));
+  if(legendEl)legendEl.innerHTML=legend(st.layer,st,cfg);
+  textEl.classList.toggle('focus',!!st.focus);textEl.querySelectorAll('.rd-s').forEach(e=>e.classList.toggle('cur',+e.dataset.n===st.cur))}
+ /* what to say when a word is tapped */
+ function info(cfg,el,layer){const sEl=el.closest('.rd-s');if(!sEl)return'';const x=sents(cfg)[+sEl.dataset.n];const k=+el.dataset.k;const t=x.s.tokens[k];
+  const c=chunkIdx(x.s,k),uz=uzOf(cfg,x.pi,x.si,c);const g=POSG[t.pos];let h='';
+  if(layer==='pos'&&g)h=`<b>${esc(t.t)}</b> = ${POSN[g][0]} <small>(${POSN[g][1]})</small>`;
+  else if(layer==='phrase'){const ph=el.closest('.rd-ph');if(ph)h=`${PHN[ph.dataset.t][0]} <small>(${PHN[ph.dataset.t][1]})</small>`}
+  else if(layer==='clause'){const lk=el.closest('.rd-link'),cl=el.closest('.rd-cl');const k2=lk?lk.dataset.t:cl?cl.dataset.t:null;if(k2)h=`${CLN[k2][0]} <small>(${CLN[k2][1]})</small>`}
+  if(uz)h+=(h?'<br>':'')+`<span class="uzl">UZ</span> ${esc(uz)}`;return h}
+ return{render,info,sents,chunkIdx,uzOf,LAYERS,POSG,POSN,PHN,CLN,CLS,PHS,esc};
+})();
+/* ===== end RD ===== */
+
+const cfg=JSON.parse(document.getElementById('cfg').textContent);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.title=cfg.title||'Reading lesson';$('#ttl').textContent=cfg.title||'';
+const st={layer:'text',filter:null,focus:false,cur:0,quiz:false};let fs=1;
+const N=RD.sents(cfg).length;
+function draw(){$('#layers').innerHTML=RD.LAYERS.map(l=>`<button class="hb ${l[0]===st.layer?'on':''}" data-k="layer" data-l="${l[0]}">${l[1]}</button>`).join('');
+ RD.render($('#text'),$('#legend'),cfg,st);document.body.classList.toggle('quiz',st.quiz);$('#fnav').classList.toggle('on',st.focus);
+ $$('[data-k="focus"]').forEach(b=>b.classList.toggle('on',st.focus));$$('[data-k="quiz"]').forEach(b=>b.classList.toggle('on',st.quiz));hideTip()}
+const tip=$('#tip');let tipEl=null;
+function showTip(el,html){hideTip();if(!html)return;tipEl=el;el.classList.add('tip');tip.innerHTML=html;tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+'px'}
+function hideTip(){tip.style.display='none';if(tipEl){tipEl.classList.remove('tip');tipEl=null}}
+function goSent(n){st.cur=Math.max(0,Math.min(N-1,n));draw();const e=$(`.rd-s[data-n="${st.cur}"]`);e&&e.scrollIntoView({block:'center',behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');
+ if(b){const k=b.dataset.k;
+  if(k==='layer'){st.layer=b.dataset.l;st.filter=null;draw()}
+  else if(k==='focus'){st.focus=!st.focus;draw();if(st.focus)goSent(st.cur)}
+  else if(k==='quiz'){st.quiz=!st.quiz;draw()}
+  else if(k==='prev')goSent(st.cur-1);else if(k==='next')goSent(st.cur+1);
+  else if(k==='fs-'){fs=Math.max(.8,fs-.1);document.documentElement.style.setProperty('--fs',fs)}
+  else if(k==='fs+'){fs=Math.min(2,fs+.1);document.documentElement.style.setProperty('--fs',fs)}
+  else if(k==='full'){const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}
+  return}
+ const f=e.target.closest('[data-f]');if(f){st.filter=st.filter===f.dataset.f?null:f.dataset.f;draw();return}
+ let w=e.target.closest('.w');if(!w){const ck=e.target.closest('.rd-ck');if(ck)w=ck.querySelector('.w')}
+ if(w){if(st.quiz){const r=w.closest('.rd-link')||(st.layer==='pos'?w:null)||w.closest('.rd-ph')||w.closest('.rd-cl');if(r&&!r.classList.contains('rev')){r.classList.add('rev');return}}
+  const sEl=w.closest('.rd-s');if(st.focus&&sEl&&+sEl.dataset.n!==st.cur){goSent(+sEl.dataset.n);return}
+  if(tipEl===w){hideTip();return}showTip(w,RD.info(cfg,w,st.layer));return}
+ hideTip()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&st.focus)goSent(st.cur+1);if(e.key==='ArrowLeft'&&st.focus)goSent(st.cur-1)});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+draw();
+</script>
+</body>
+</html>

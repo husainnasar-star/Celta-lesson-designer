@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS Writing</title>
+<link rel="stylesheet" href="/textkit.css">
+<style>
+:root{--ink:#1d2433;--acc:#ff5a36;--teal:#13838a;--gold:#ffc233;--bg:#f6f2ea;--line:#e2d8c6;--mute:#6b7280;--s:#1f9d55;--bad:#d64545;--fs:1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Roboto,Arial,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header{background:var(--ink);color:#fff;padding:.6rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header h1{margin:0;font-size:1.2rem}
+header a{color:#cbd2e0;font-size:.9rem;text-decoration:none}header a:hover{color:#fff}
+#conn,#saveInd{font-size:.85rem;padding:.2rem .6rem;border-radius:1rem;background:#2d3750}
+#conn.ok,#saveInd.ok{background:var(--s)}#conn.no{background:#8a2a2a}#saveInd.dirty{background:#b7791f}#conn.warn{background:#b7791f}
+#saveInd{margin-left:auto}
+nav{position:sticky;top:0;z-index:30;display:flex;gap:.4rem;padding:.55rem 1rem;background:#fff;border-bottom:2px solid var(--line);flex-wrap:wrap;align-items:center}
+nav button{border:2px solid var(--line);background:#fff;border-radius:2rem;padding:.35rem .9rem;font-weight:700;min-height:2.5rem}
+nav button.on{background:var(--gold);border-color:var(--gold)}
+nav button:disabled{opacity:.4;cursor:default}
+nav .d{display:inline-flex;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:.8rem;margin-right:.35rem}
+nav .sp{flex:1}
+main{max-width:84rem;margin:0 auto;padding:1rem}
+.panel{display:none}.panel.on{display:block}
+h2{margin:.1rem 0 .5rem;font-size:1.4rem}h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+.card{background:#fff;border:2px solid var(--line);border-radius:.9rem;padding:.8rem 1rem;margin-bottom:.8rem}
+label.l{display:block;font-weight:700;margin:.55rem 0 .2rem}
+input[type=text],input[type=number],textarea,select{border:2px solid var(--line);border-radius:.6rem;padding:.45rem .6rem;background:#fff}
+input[type=text],textarea{width:100%}
+textarea{min-height:5rem;line-height:1.5}
+#fTxt{min-height:20rem;font-size:1.02rem}
+.btn{border:0;border-radius:.6rem;padding:.55rem 1rem;font-weight:700;background:var(--teal);color:#fff;display:inline-flex;align-items:center;gap:.4rem;min-height:2.6rem;text-decoration:none}
+.btn.big{font-size:1.1rem;padding:.75rem 1.4rem}.btn.gold{background:var(--gold);color:var(--ink)}.btn.ghost{background:#efe5d2;color:var(--ink)}.btn.red{background:var(--bad)}.btn.sm{padding:.3rem .65rem;font-size:.86rem;min-height:2.2rem}
+.btn:disabled{opacity:.45;cursor:default}
+.help{background:#eef8f6;border-left:5px solid var(--teal);border-radius:.5rem;padding:.55rem .8rem;margin:.5rem 0;font-size:.93rem}
+.warn{background:#fff4e5;border-left:5px solid #e08a00;border-radius:.5rem;padding:.55rem .8rem;margin:.5rem 0}
+.okb{background:#e8f7ee;border-left:5px solid var(--s);border-radius:.5rem;padding:.55rem .8rem;margin:.5rem 0}
+.small{font-size:.85rem;color:var(--mute)}.mono{font-family:Consolas,monospace;background:#f3efe6;border-radius:.3rem;padding:0 .25rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem}
+.work{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(19rem,1fr);gap:1rem;align-items:start}
+.side{position:sticky;top:4rem;max-height:calc(100vh - 5rem);overflow:auto}
+@media(max-width:900px){.grid2,.work{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}}
+.essay{background:#fffdf8;border:2px solid var(--line);border-radius:.9rem;padding:.9rem 1.1rem}
+.essay .wr-ph{cursor:pointer}
+.hint{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:0 0 .6rem}
+.hint .t{flex:1;min-width:14rem;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;margin-top:1rem;gap:.5rem}
+.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* panel pieces */
+.ph{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem}
+.badge{background:var(--rc,var(--ink));color:#fff;border-radius:.45rem;padding:.1rem .55rem;font-weight:800}
+.quote{margin:.2rem 0 .7rem;padding:.5rem .7rem;border-left:4px solid var(--rc,var(--ink));background:#fbf8f1;border-radius:0 .5rem .5rem 0;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chipb{border:2px solid var(--rc,var(--line));background:#fff;border-radius:2rem;padding:.3rem .8rem;font-weight:700;min-height:2.4rem;display:inline-flex;align-items:center;gap:.35rem}
+.chipb .tg{background:var(--rc);color:#fff;border-radius:.3rem;padding:0 .35rem;font-size:.8rem}
+.chipb.on{background:var(--rc,var(--ink));color:#fff}.chipb.on .tg{background:#fff;color:var(--rc)}
+.chipb small{font-weight:400;opacity:.75}
+.vg{display:flex;flex-wrap:wrap;gap:.3rem;margin:.25rem 0}
+.vb{border:2px solid var(--line);background:#fff;border-radius:2rem;padding:.25rem .75rem;min-height:2.3rem}
+.vb.g[aria-pressed=true]{background:var(--s);border-color:var(--s);color:#fff}.vb.b[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.vb.c[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.why{font-size:.85rem;color:var(--mute);margin:.2rem 0 .4rem}
+details.q summary{cursor:pointer;font-weight:700;min-height:2.2rem;display:flex;align-items:center;gap:.35rem}
+details.q ul{margin:.3rem 0 .2rem;padding-left:1.2rem}details.q li{margin:.25rem 0}
+.list{display:grid;gap:.4rem}
+.it{border:2px solid var(--line);background:#fff;border-radius:.7rem;padding:.45rem .6rem;text-align:left;width:100%}
+.it.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.it .q{font-weight:700}.it .fx{color:var(--teal);font-weight:700}
+.it .m{font-size:.86rem;color:var(--mute)}
+.it.bad{border-left:6px solid var(--bad)}.it.warn{border-left:6px solid #e08a00}.it.ok{border-left:6px solid var(--s)}
+.map{display:grid;gap:.3rem}
+.mp{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:.5rem;align-items:center;border:2px solid var(--line);border-radius:.6rem;background:#fff;padding:.3rem .5rem;text-align:left}
+.mp b{font-size:.85rem}.mp .bar{height:.5rem;background:#eee6d6;border-radius:.3rem;overflow:hidden}.mp .bar i{display:block;height:100%;background:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.3rem 0 .6rem}
+.tile{background:#fbf8f1;border-radius:.6rem;padding:.4rem .5rem}.tile b{display:block;font-size:1.5rem;line-height:1.1}.tile span{font-size:.8rem;color:var(--mute)}
+.fbar{display:grid;grid-template-columns:7rem minmax(0,1fr) 1.6rem;gap:.4rem;align-items:center;font-size:.88rem;margin:.15rem 0}
+.fbar .bar{height:.7rem;background:#eee6d6;border-radius:.4rem;overflow:hidden}.fbar .bar i{display:block;height:100%;background:var(--fc)}
+.subnav{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+.subnav button{border:2px solid var(--line);background:#fff;border-radius:.6rem;padding:.35rem .8rem;font-weight:700;min-height:2.4rem}
+.subnav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.subnav .n{display:inline-block;background:var(--acc);color:#fff;border-radius:1rem;font-size:.75rem;padding:0 .4rem;margin-left:.3rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .6rem}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.checks li{display:flex;gap:.5rem;align-items:flex-start}
+.checks .ci{width:1.4rem;height:1.4rem;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-size:.8rem;margin-top:.1rem}
+.checks .ok .ci{background:var(--s)}.checks .bad .ci{background:var(--bad)}.checks .na .ci{background:#d6cdbb}
+.checks small{display:block;color:var(--mute)}
+.crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+@media(max-width:900px){.crit{grid-template-columns:minmax(0,1fr)}}
+.crit .card h3{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.crit .card h3 small{font-weight:400;color:var(--mute)}
+.overall{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.overall .big{font-size:2.6rem;font-weight:800;line-height:1}
+.recent{display:grid;gap:.4rem}
+.rc{border:2px solid var(--line);border-radius:.7rem;padding:.45rem .6rem;background:#fffdf8}
+.rc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qtype{display:inline-block;background:#e9f7f5;color:#0e5c61;border-radius:1rem;padding:.1rem .6rem;font-weight:700;font-size:.85rem}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.5rem 1rem;border-radius:.7rem;z-index:99;display:none;font-weight:700}
+.kbd{font-size:.78rem;color:var(--mute)}
+</style>
+</head>
+<body class="wr">
+<header><h1><i class="ic ic-pen-line"></i> IELTS Writing</h1><span id="conn">…</span><a href="/"><i class="ic ic-house"></i> Home</a> <a href="/lesson"><i class="ic ic-layout-template"></i> Lesson Builder</a> <a href="/reading"><i class="ic ic-book-open"></i> Reading</a> <a href="/listening"><i class="ic ic-headphones"></i> Listening</a><span id="saveInd"></span></header>
+<nav id="nav"></nav>
+<main>
+<!-- 1 · ESSAY -->
+<section class="panel" data-p="1">
+ <div class="grid2">
+  <div>
+   <div class="card">
+    <h2>1 · The essay</h2>
+    <div class="row"><div style="flex:2;min-width:14rem"><label class="l" for="fTitle">Title</label><input type="text" id="fTitle" placeholder="Grade 10 · University subjects"></div><div style="flex:1;min-width:10rem"><label class="l" for="fStudent">Student</label><input type="text" id="fStudent" placeholder="Name (optional)"></div><div style="width:7rem"><label class="l" for="fMin">Min. words</label><input type="number" id="fMin" value="250" min="50" max="600" style="width:100%"></div></div>
+    <label class="l" for="fTask">Task question</label>
+    <textarea id="fTask" style="min-height:4.2rem" placeholder="Some people believe … Discuss both views and give your opinion."></textarea>
+    <div class="small" id="qtype"></div>
+    <label class="l" for="fTxt">The student's essay – as it was written. Leave an empty line between paragraphs.</label>
+    <textarea id="fTxt" spellcheck="false" placeholder="Paste the essay here."></textarea>
+    <div class="small" id="count"></div>
+    <div class="row" style="margin-top:.6rem"><button class="btn big" id="bAn">Analyse the essay <i class="ic ic-chevron-right"></i></button><button class="btn ghost" id="bSample">Try a sample essay</button><span id="st" class="small"></span></div>
+    <div class="help">The computer finds the <b>paragraphs and sentences</b>, suggests the <b>PEEL part</b> of every sentence, finds the <b>linking words</b>, <b>possible mistakes</b>, <b>repeated words</b> and the <b>sentence types</b>. You check everything in the next steps – you are the teacher.</div>
+   </div>
+  </div>
+  <div>
+   <div class="card"><h3><i class="ic ic-folder-open"></i> Your writing lessons</h3><div id="recent" class="small">…</div></div>
+   <div class="card"><h3><i class="ic ic-send"></i> A student sent you their work?</h3>
+    <div class="small">Students who practise with your lesson file can send you a code. Paste it here.</div>
+    <textarea id="fWork" style="min-height:3.5rem;margin-top:.4rem" placeholder="PEEL-WORK …"></textarea>
+    <button class="btn sm" id="bWork" style="margin-top:.4rem"><i class="ic ic-file-input"></i> Open the work</button>
+    <div id="work"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 · STRUCTURE -->
+<section class="panel" data-p="2">
+ <div class="hint"><h2 style="margin:0">2 · Structure (PEEL)</h2><span class="t">Tap a sentence to check which part it is. <b>White tags</b> were suggested by the computer.</span><button class="btn sm ghost" id="bAcc"><i class="ic ic-check-check"></i> They are all right</button><button class="btn sm ghost" id="bUndo2"><i class="ic ic-undo-2"></i> Undo</button></div>
+ <div class="work"><div class="essay" id="s2"></div><aside class="side"><div class="card" id="s2p"></div></aside></div>
+ <div class="foot"><button class="btn ghost" data-go="1"><i class="ic ic-chevron-left"></i> Back</button><button class="btn big" data-go="3">Next: Language <i class="ic ic-chevron-right"></i></button></div>
+</section>
+
+<!-- 3 · LANGUAGE -->
+<section class="panel" data-p="3">
+ <div class="hint"><h2 style="margin:0">3 · Language</h2><span class="t" id="s3hint"></span><button class="btn sm ghost" id="bUndo3"><i class="ic ic-undo-2"></i> Undo</button></div>
+ <div class="subnav" id="sub"></div>
+ <div class="work"><div class="essay"><div class="legend" id="s3leg"></div><div id="s3"></div></div><aside class="side"><div class="card" id="s3p"></div></aside></div>
+ <div class="foot"><button class="btn ghost" data-go="2"><i class="ic ic-chevron-left"></i> Back</button><button class="btn big" data-go="4">Next: Feedback <i class="ic ic-chevron-right"></i></button></div>
+</section>
+
+<!-- 4 · FEEDBACK -->
+<section class="panel" data-p="4">
+ <div class="hint"><h2 style="margin:0">4 · Feedback</h2><span class="t">The ticks come from your labels and the computer's checks. Give a band and a comment for each criterion.</span></div>
+ <div class="card overall" id="overall"></div>
+ <div class="crit" id="crit"></div>
+ <details class="card q"><summary><i class="ic ic-sparkles"></i> Second opinion: ask an AI to analyse the essay</summary>
+  <ol style="margin:.4rem 0">
+   <li><button class="btn sm" id="bPrompt"><i class="ic ic-copy"></i> Copy the analysis prompt</button> <span class="small" id="copied"></span></li>
+   <li>Paste it into your AI app and send it.</li>
+   <li>Copy the whole answer and paste it here:<textarea id="fAI" style="margin-top:.3rem" placeholder="Paste the answer here"></textarea><button class="btn sm gold" id="bAI" style="margin-top:.3rem"><i class="ic ic-wand-sparkles"></i> Put it in</button> <span class="small" id="aiRes"></span></li>
+  </ol>
+  <div class="small">It fills the PEEL parts, judgements, mistakes, linking words and the four comments. Check them – your own labels are replaced only where the answer gives a new one.</div>
+ </details>
+ <div class="foot"><button class="btn ghost" data-go="3"><i class="ic ic-chevron-left"></i> Back</button><button class="btn big" data-go="5">Next: Save &amp; share <i class="ic ic-chevron-right"></i></button></div>
+</section>
+
+<!-- 5 · SAVE -->
+<section class="panel" data-p="5">
+ <h2>5 · Save &amp; share</h2>
+ <div class="grid2">
+  <div class="card">
+   <h3><i class="ic ic-presentation"></i> The lesson file</h3>
+   <div id="checks5"></div>
+   <label class="l" for="fName">File name</label><input type="text" id="fName">
+   <div class="row" style="margin-top:.7rem"><button class="btn big gold" id="bPrev"><i class="ic ic-eye"></i> Preview</button><button class="btn big" id="bSave"><i class="ic ic-save"></i> Save lesson file</button><button class="btn big ghost" id="bOpen"><i class="ic ic-folder-open"></i> Output folder</button></div>
+   <div id="saved"></div>
+   <div class="help">One file, four parts. It works offline in Chrome on the smart board, a computer or a phone – send it on Telegram.
+    <ul style="margin:.3rem 0 0;padding-left:1.2rem"><li><b>Class</b> – walk through the essay sentence by sentence, with the questions and the analysis.</li><li><b>Practice</b> – students label the essay themselves, then check against your answers and improve it.</li><li><b>Check my essay</b> – students paste their own essay and get automatic feedback.</li><li><b>Report</b> – the four criteria, bands and mistakes.</li></ul></div>
+  </div>
+  <div class="card">
+   <h3><i class="ic ic-user-round"></i> Report for the student</h3>
+   <div class="small">A short HTML page with the bands, comments, the essay with corrections and the PEEL structure. Good for sending to one student.</div>
+   <div class="row" style="margin-top:.6rem"><button class="btn" id="bRep"><i class="ic ic-file-text"></i> Save the student report</button><button class="btn ghost" id="bRepPrev"><i class="ic ic-eye"></i> Preview</button></div>
+   <div id="savedRep"></div>
+   <h3 style="margin-top:1rem"><i class="ic ic-layout-template"></i> Use it in a full lesson</h3>
+   <div class="small">In the <a href="/lesson">Lesson Builder</a> choose the lesson type <b>IELTS Writing</b>, or add the activity <b>Model essay (PEEL)</b> and pick this file.</div>
+  </div>
+ </div>
+ <div class="foot"><button class="btn ghost" data-go="4"><i class="ic ic-chevron-left"></i> Back</button><span></span></div>
+</section>
+</main>
+<div id="toast"></div>
+<script src="/textkit.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=RD.esc;
+const SERVER=location.protocol.startsWith('http');
+const Rr={cfg:null,fileName:null,server:false,engine:true};
+let step=1,UNDO=[];
+const ui={sel:null,selP:null,lang:'mist',more:'phrase',pick:null,sg:null,mk:null,lk:null,filter:null};
+const STEPS=['Essay','Structure','Language','Feedback','Save & share'];
+const I=n=>`<i class="ic ic-${n}"></i>`;
+const C=()=>Rr.cfg;
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)}
+/* ---------- navigation ---------- */
+function nav(){$('#nav').innerHTML=STEPS.map((s,i)=>`<button class="${i+1===step?'on':''}" data-go="${i+1}" ${i>0&&!C()?'disabled':''}><span class="d">${i+1}</span>${s}</button>`).join('')+`<span class="sp"></span>`+(C()?`<span class="small">${esc(C().title||'')}</span>`:'')}
+function go(n){if(n>1&&!C()){toast('Analyse an essay first.');n=1}step=n;$$('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));nav();
+ if(n===2)drawS();if(n===3)drawL();if(n===4)drawF();if(n===5)drawSave();scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.disabled)go(+g.dataset.go)});
+async function ping(){if(!SERVER){conn('no','Open this page from the app (Start.bat)');return}
+ try{const j=await (await fetch('/api/status')).json();conn('ok','Text engine ready'+(j.mock?' (TEST MODE)':''));Rr.server=true}catch(e){conn('no','Engine not running – start it with Start.bat')}}
+function conn(c,t){const e=$('#conn');e.className=c;e.textContent=t}
+/* ---------- undo + autosave ---------- */
+function snap(){if(!C())return;UNDO.push(JSON.stringify(C()));if(UNDO.length>80)UNDO.shift()}
+function undo(){const x=UNDO.pop();if(!x){toast('Nothing to undo');return}Rr.cfg=JSON.parse(x);redraw();dirty()}
+$('#bUndo2').onclick=undo;$('#bUndo3').onclick=undo;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input,textarea')){e.preventDefault();undo()}
+ if(step===2&&ui.sel&&!e.target.closest('input,textarea,select')){if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();moveSel(1)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();moveSel(-1)}
+  const k={p:'point',e:'explain',x:'example',l:'link',t:'thesis',b:'back',c:'concl',o:'off'}[e.key.toLowerCase()];if(k){e.preventDefault();setRole(ui.sel,k)}}
+ if(e.key==='Escape'){ui.sel=ui.selP=ui.pick=ui.sg=ui.mk=ui.lk=null;redraw()}});
+function redraw(){if(step===2)drawS();else if(step===3)drawL();else if(step===4)drawF();else if(step===5)drawSave();nav()}
+let saveT=null;function ind(c,t){const i=$('#saveInd');i.className=c;i.textContent=t}
+function dirty(){if(!Rr.fileName){ind('dirty','Not saved yet');return}ind('dirty','Saving soon…');clearTimeout(saveT);saveT=setTimeout(()=>autosave(),1500)}
+const safeName=s=>(s||'writing-lesson').replace(/[^\p{L}\p{N} ._-]+/gu,' ').trim().replace(/\s+/g,'-').slice(0,80)||'writing-lesson';
+async function autosave(first){if(!Rr.server||!C())return;const create=!Rr.fileName;if(create){if(!first)return;Rr.fileName=safeName('Writing '+(C().title||'essay'))+'.html'}
+ try{const html=await buildHTML();const r=await (await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:Rr.fileName,create,html})})).json();if(!r.ok)throw new Error(r.error);Rr.fileName=r.name;$('#fName').value=r.name;ind('ok','Saved automatically');return true}
+ catch(e){if(create)Rr.fileName=null;ind('dirty','Not saved: '+e.message);return false}}
+
+/* ---------- 1 · essay ---------- */
+const SAMPLE_TASK='Some people believe that university students should be free to study whatever they like. Others believe they should only study subjects that will be useful in the future, such as science and technology. Discuss both views and give your own opinion.';
+const SAMPLE=`Nowadays, choosing a university subject is a big decision for young peoples. Some argue that students should study what they enjoy, while others think they must choose useful subjects such as science and technology. In my opinion, students should be free to choose, but they should also consider the job market.
+
+On the one hand, studying a subject you love leads to better results. When students are interested in their field, they are more motivated to work hard and they spend more time on there studies. For example, my cousin studied art because she loved it. As a result, students who follow their passion are more likely to succeed.
+
+On the other hand, some subjects are more useful for the economy. Countries needs engineers, doctors and IT specialists to develop. Moreover, football is the most popular sport in my country. For instance, Uzbekistan is investing a lot in IT parks and these companies are looking for graduates every year. Therefore, governments may want to encourage students to choose this subjects.
+
+In conclusion, both views have advantages. I believe students should choose what they like but also think about there future career.`;
+$('#bSample').onclick=()=>{$('#fTitle').value='University subjects (sample)';$('#fTask').value=SAMPLE_TASK;$('#fTxt').value=SAMPLE;$('#fStudent').value='';count();qtype()};
+function count(){const t=$('#fTxt').value.trim();const w=(t.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length,p=t?t.split(/\n\s*\n+/).filter(x=>x.trim()).length:0;const min=+$('#fMin').value||250;
+ $('#count').innerHTML=t?`${w} words · ${p} paragraph${p===1?'':'s'}${p===1?' <b style="color:var(--bad)">– no paragraphs: leave an empty line between them, or split them in step 2</b>':''}${w<min?` · <b style="color:var(--bad)">${min-w} words under the limit</b>`:''}`:''}
+function qtype(){const q=WR.qtype($('#fTask').value);$('#qtype').innerHTML=$('#fTask').value.trim()?`Question type: <span class="qtype">${esc(q.name)}</span>`:''}
+$('#fTxt').oninput=count;$('#fMin').oninput=()=>{count();if(C()){C().minWords=+$('#fMin').value||250;dirty()}};$('#fTask').oninput=qtype;
+['fTitle','fStudent'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(!C())return;C().title=$('#fTitle').value.trim();C().student=$('#fStudent').value.trim();nav();dirty()}));
+async function analyse(text,task){let j=null,quick=false;
+ if(Rr.server){try{j=await (await fetch('/api/write',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,task})})).json();if(j.error){if(/not installed/i.test(j.error)){quick=true;conn('warn','Quick analysis – the text engine is not installed')}else throw new Error(j.error)}}catch(e){if(!quick)throw e}}else quick=true;
+ let cfg;if(quick){cfg=WR.quick(text,task)}else{cfg=WR.prep({paras:j.paras,engine:j.engine,keywords:(j.task||{}).keywords||[]});WR.takeIssues(cfg,j.issues)}
+ return cfg}
+$('#bAn').onclick=async()=>{const text=$('#fTxt').value.trim(),task=$('#fTask').value.trim();if(!text){toast('Paste the essay first.');return}
+ if(C()&&!confirm('Analyse again? Your labels, marks and comments for this essay will be replaced.'))return;
+ $('#bAn').disabled=true;$('#st').innerHTML=`<span class="spin">${I('refresh-cw')}</span> Analysing… (the first time takes a little longer)`;
+ try{const cfg=await analyse(text,task);Object.assign(cfg,{v:1,kind:'writing',title:$('#fTitle').value.trim()||text.split(/[.!?\n]/)[0].slice(0,40),student:$('#fStudent').value.trim(),task,minWords:+$('#fMin').value||250,made:new Date().toISOString().slice(0,10)});
+  cfg._why=WR.suggest(cfg);if(!Rr.cfg)Rr.fileName=null;Rr.cfg=cfg;UNDO=[];ui.sel=ui.selP=null;$('#fTitle').value=cfg.title;
+  $('#st').innerHTML=`<span style="color:var(--s);font-weight:700">Done: ${cfg.paras.length} paragraphs, ${WR.all(cfg).length} sentences, ${cfg.sugg.length} possible mistakes.</span>`;await autosave(true);go(2)}
+ catch(e){$('#st').textContent='Problem: '+e.message}finally{$('#bAn').disabled=false}};
+/* recent lessons */
+async function recent(){if(!Rr.server){$('#recent').textContent='Start the app to see your lessons.';return}let L=[];try{L=(await (await fetch('/api/list')).json()).filter(x=>x.kind==='writing')}catch(e){}
+ $('#recent').innerHTML=L.length?`<div class="recent">${L.slice(0,8).map(x=>`<div class="rc"><b title="${esc(x.name)}">${esc(x.name.replace(/\.html?$/i,''))}</b><span class="small">${esc(x.date)}</span><div class="row" style="margin-top:.3rem"><a class="btn sm gold" target="_blank" href="/output/${encodeURIComponent(x.name)}">${I('eye')} Open</a><button class="btn sm" data-edit="${esc(x.name)}">${I('pencil')} Edit</button></div></div>`).join('')}</div>`:'Nothing yet – your saved writing lessons appear here.'}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-edit]');if(!b)return;const h=await (await fetch('/output/'+encodeURIComponent(b.dataset.edit))).text();loadFile(h,b.dataset.edit)});
+function loadFile(h,name){const m=h.match(/<script type="application\/json" id="cfg">([\s\S]*?)<\/script>/);if(!m)return alert('Not a writing lesson file.');const c=JSON.parse(m[1]);if(c.kind!=='writing')return alert('This is not a writing lesson.');
+ Rr.cfg=WR.prep(c);Rr.fileName=name||null;UNDO=[];$('#fTitle').value=c.title||'';$('#fStudent').value=c.student||'';$('#fTask').value=c.task||'';$('#fMin').value=c.minWords||250;$('#fTxt').value=c.paras.map(p=>p.sents.map(WR.sText).join(' ')).join('\n\n');count();qtype();$('#fName').value=name||'';ind('ok','Editing '+(name||''));go(2)}
+/* student work codes */
+$('#bWork').onclick=()=>{let w;try{w=WR.dec($('#fWork').value.trim())}catch(e){$('#work').innerHTML='<div class="warn">This code is not complete. Ask the student to copy it again.</div>';return}
+ if(w.kind==='writing-own'){$('#fTitle').value=(w.title||'Own essay')+(w.name?' · '+w.name:'');$('#fStudent').value=w.name||'';$('#fTask').value=w.task||'';$('#fTxt').value=w.text||'';count();qtype();Rr.cfg=null;Rr.fileName=null;nav();
+  $('#work').innerHTML=`<div class="okb">${esc(w.name||'The student')}'s own essay is in the form. Press <b>Analyse the essay</b>.</div>`;return}
+ const rows=(w.items||[]).map(x=>`<li>${x.ok?I('circle-check'):I('circle-x')} <b>${esc(x.mine||'—')}</b>${x.ok?'':` (key: ${esc(x.key)})`} – ${esc(x.text.slice(0,70))}${x.ans?`<br><span class="small">“${esc(x.ans)}”</span>`:''}</li>`).join('');
+ $('#work').innerHTML=`<div class="card" style="margin-top:.5rem"><b>${esc(w.name||'Student')}</b> · ${esc(w.title||'')}<div class="okb">Score: ${w.score||'not checked yet'}</div><ul style="padding-left:1.1rem;margin:.3rem 0">${rows}</ul>${(w.rw||[]).filter(r=>r.text).map(r=>`<div class="small" style="margin-top:.4rem"><b>Rewrite of ¶${r.p}</b>: ${esc(r.text)}</div>`).join('')}${(w.rw||[]).some(r=>r.text)?`<button class="btn sm" id="bRw" style="margin-top:.4rem">${I('pen-line')} Analyse the rewrite as a new essay</button>`:''}</div>`;
+ const b=$('#bRw');if(b)b.onclick=()=>{$('#fTxt').value=(w.rw||[]).filter(r=>r.text).map(r=>r.text).join('\n\n');$('#fTitle').value=(w.title||'')+' · rewrite';$('#fStudent').value=w.name||'';$('#fTask').value=w.task||'';Rr.cfg=null;Rr.fileName=null;count();qtype();nav();toast('The rewrite is in the form – press Analyse.')}};
+
+/* ---------- 2 · structure ---------- */
+function roleChip(r,on){return `<button class="chipb ${on?'on':''}" data-role="${r}" style="--rc:var(--${r})"><span class="tg">${WR.ROLES[r].tag}</span>${WR.ROLES[r].n}<small>${WR.ROLES[r].uz}</small></button>`}
+function setRole(sid,r){snap();const c=C();c.roles[sid]=r;delete c.auto[sid];if(c.judge[sid])c.judge[sid]={};dirty();drawS()}
+function moveSel(d){const A=WR.all(C());const i=A.findIndex(x=>x.s.id===ui.sel);const n=A[i+d];if(n){ui.sel=n.s.id;ui.selP=null;drawS();const el=document.querySelector(`#s2 [data-sid="${n.s.id}"]`);el&&el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function findings(c){const out=[],R=c.roles,off=WR.offHints(c);
+ c.paras.forEach((p,pi)=>{(WR.WANT[p.role]||[]).forEach(r=>{if(!p.sents.some(s=>R[s.id]===r))out.push({lvl:'bad',t:`¶${pi+1}: no ${WR.ROLES[r].n.toLowerCase()}`,pid:p.id})});
+  if(p.role==='body'&&p.sents[0]&&R[p.sents[0].id]!=='point'&&p.sents.some(s=>R[s.id]==='point'))out.push({lvl:'warn',t:`¶${pi+1}: the point is not the first sentence`,sid:p.sents.find(s=>R[s.id]==='point').id});
+  if(p.sents.filter(s=>R[s.id]==='point').length>1)out.push({lvl:'warn',t:`¶${pi+1}: two points in one paragraph`,pid:p.id})});
+ Object.keys(off).forEach(sid=>out.push({lvl:'warn',t:`May be off-topic: “${WR.sText(WR.findS(c,sid).s).slice(0,48)}…”`,sid,off:1}));
+ if(c.paras.length<3)out.push({lvl:'bad',t:`Only ${c.paras.length} paragraph${c.paras.length>1?'s':''}. Tap a sentence and press “New paragraph here”.`});
+ return out}
+function drawS(){const c=C();$('#s2').innerHTML=WR.essayHTML(c,{view:'peel',sel:ui.sel,curP:ui.selP});
+ const P=$('#s2p');
+ if(ui.sel&&WR.findS(c,ui.sel)){const x=WR.findS(c,ui.sel),s=x.s,r=c.roles[s.id],why=c.auto[s.id]?(c._why||{})[s.id]:null;const J=c.judge[s.id]||{};
+  P.innerHTML=`<div class="ph"><span class="badge" style="--rc:var(--ink)">¶${x.pi+1} · sentence ${x.si+1}</span><span class="small">${WR.PR[x.p.role][0]}</span><span style="flex:1"></span><button class="btn sm ghost" data-mv="-1" title="Previous (←)">${I('chevron-left')}</button><button class="btn sm ghost" data-mv="1" title="Next (→)">${I('chevron-right')}</button></div>
+  <div class="quote" style="--rc:var(--${r||'back'})">${esc(WR.sText(s))}</div>
+  <h3>Which part is it?</h3><div class="chips">${WR.MENU[x.p.role].map(k=>roleChip(k,k===r)).join('')}</div>
+  <details style="margin-top:.3rem"><summary class="small" style="cursor:pointer">Other parts</summary><div class="chips" style="margin-top:.3rem">${Object.keys(WR.ROLES).filter(k=>!WR.MENU[x.p.role].includes(k)).map(k=>roleChip(k,k===r)).join('')}</div></details>
+  ${c.auto[s.id]?`<div class="why">${I('lightbulb')} Suggested${why?': '+esc(why):''} <button class="btn sm ghost" data-role="${r}">${I('check')} Right</button></div>`:''}
+  ${r&&WR.G[r]&&WR.G[r].length?`<h3 style="margin-top:.6rem">Is it good?</h3>${WR.G[r].map(([k,o])=>`<div class="vg">${o.map((l,j)=>`<button class="vb ${j?'b':'g'}" data-jk="${k}" data-jj="${j}" aria-pressed="${J[k]===j}">${esc(l)}</button>`).join('')}</div>`).join('')}`:''}
+  <label class="l" for="fNote">Your note (students see it after they answer)</label><textarea id="fNote" data-note="${s.id}" style="min-height:3.5rem">${esc(c.note[s.id]||'')}</textarea>
+  ${r?`<details class="q"><summary>${I('message-circle-question')} Questions to ask the class</summary><ul>${(WR.Q[r]||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></details>`:''}
+  <div class="row" style="margin-top:.5rem">${x.si>0?`<button class="btn sm ghost" data-split="${s.id}">${I('pilcrow')} New paragraph starts here</button>`:''}</div>
+  <div class="kbd" style="margin-top:.4rem">Keys: ← → move · P E X L T B C O choose the part · Ctrl+Z undo</div>`;return}
+ if(ui.selP&&c.paras.find(p=>p.id===ui.selP)){const pi=c.paras.findIndex(p=>p.id===ui.selP),p=c.paras[pi];const w=p.sents.reduce((a,s)=>a+WR.nWords(s),0);
+  P.innerHTML=`<div class="ph"><span class="badge" style="--rc:var(--ink)">Paragraph ${pi+1}</span><span class="small">${p.sents.length} sentences · ${w} words</span></div>
+  <h3>This paragraph is the…</h3><div class="chips">${Object.keys(WR.PR).map(k=>`<button class="chipb ${p.role===k?'on':''}" data-prole="${k}" style="--rc:var(--ink)">${WR.PR[k][0]}<small>${WR.PR[k][1]}</small></button>`).join('')}</div>
+  <div style="margin:.5rem 0">${WR.strip(c,p,c.roles)}</div>
+  <label class="l" for="fPNote">Note on the paragraph</label><textarea id="fPNote" data-pnote="${p.id}" style="min-height:3.5rem">${esc(c.pnote[p.id]||'')}</textarea>
+  <label class="l" for="fAsk">Your own questions for the class (one per line)</label><textarea id="fAsk" data-ask="${p.id}" style="min-height:3rem" placeholder="What would make the example complete?">${esc((c.asks[p.id]||[]).join('\n'))}</textarea>
+  <details class="q"><summary>${I('message-circle-question')} Questions to ask the class</summary><ul>${(WR.PQ[p.role]||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></details>
+  <div class="row" style="margin-top:.5rem">${pi<c.paras.length-1?`<button class="btn sm ghost" data-merge="${p.id}">${I('merge')} Join with the next paragraph</button>`:''}</div>`;return}
+ const F=findings(c),st=WR.stats(c),max=Math.max(1,...st.pwords),nAuto=Object.keys(c.auto).length;
+ P.innerHTML=`<h3>${I('list-checks')} Structure check</h3><div class="small" style="margin-bottom:.4rem">${c.task?`Question type: <span class="qtype">${esc(st.q.name)}</span>`:'No task question'}</div>
+  <div class="map">${c.paras.map((p,i)=>`<button class="mp" data-selp="${p.id}"><b>¶${i+1} ${WR.PR[p.role][0].split(' ')[0]}</b><span class="bar"><i style="width:${Math.round(st.pwords[i]/max*100)}%"></i></span><span>${WR.strip(c,p,c.roles)}</span></button>`).join('')}</div>
+  <h3 style="margin-top:.8rem">To check</h3>${F.length?`<div class="list">${F.map(f=>`<button class="it ${f.lvl}" ${f.sid?`data-goto="${f.sid}"`:f.pid?`data-selp="${f.pid}"`:''}>${esc(f.t)}${f.off?`<div class="row" style="margin-top:.3rem"><span class="btn sm ghost" data-offit="${f.sid}">${I('circle-x')} Mark as off-topic</span></div>`:''}</button>`).join('')}</div>`:`<div class="okb">Every paragraph has its parts.</div>`}
+  ${nAuto?`<div class="help" style="margin-top:.6rem">${nAuto} labels are still suggestions (white tags). Tap them one by one, or press <b>They are all right</b>.</div>`:''}`}
+$('#s2').addEventListener('click',e=>{const s=e.target.closest('.wr-s');const h=e.target.closest('.wr-ph');
+ if(s){ui.sel=s.dataset.sid;ui.selP=null;drawS();return}if(h){ui.selP=h.closest('.wr-p').dataset.pid;ui.sel=null;drawS();return}ui.sel=ui.selP=null;drawS()});
+$('#s2p').addEventListener('click',e=>{const c=C(),t=e.target;let b;
+ if((b=t.closest('[data-offit]'))){e.stopPropagation();setRole(b.dataset.offit,'off');return}
+ if((b=t.closest('[data-role]'))&&ui.sel){setRole(ui.sel,b.dataset.role);return}
+ if((b=t.closest('[data-mv]'))){moveSel(+b.dataset.mv);return}
+ if((b=t.closest('[data-jk]'))){snap();const J=c.judge[ui.sel]=c.judge[ui.sel]||{};const k=b.dataset.jk,j=+b.dataset.jj;J[k]=J[k]===j?null:j;dirty();drawS();return}
+ if((b=t.closest('[data-split]'))){snap();WR.splitAt(c,b.dataset.split);c._why=WR.suggest(c,{keepParas:false});toast('New paragraph made');dirty();drawS();return}
+ if((b=t.closest('[data-merge]'))){snap();WR.mergeNext(c,b.dataset.merge);c._why=WR.suggest(c,{keepParas:false});ui.selP=null;toast('Paragraphs joined');dirty();drawS();return}
+ if((b=t.closest('[data-prole]'))){snap();const p=c.paras.find(p=>p.id===ui.selP);p.role=b.dataset.prole;p.sents.forEach(s=>{if(c.auto[s.id])delete c.roles[s.id]});c._why=WR.suggest(c,{keepParas:true});dirty();drawS();return}
+ if((b=t.closest('[data-goto]'))){ui.sel=b.dataset.goto;ui.selP=null;drawS();document.querySelector(`#s2 [data-sid="${ui.sel}"]`)?.scrollIntoView({block:'center',behavior:'smooth'});return}
+ if((b=t.closest('[data-selp]'))){ui.selP=b.dataset.selp;ui.sel=null;drawS();return}});
+$('#s2p').addEventListener('input',e=>{const c=C(),t=e.target;if(t.dataset.note){if(t.value.trim())c.note[t.dataset.note]=t.value;else delete c.note[t.dataset.note];dirty()}
+ if(t.dataset.pnote){c.pnote[t.dataset.pnote]=t.value;dirty()}if(t.dataset.ask){c.asks[t.dataset.ask]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);dirty()}});
+$('#bAcc').onclick=()=>{const c=C();const n=Object.keys(c.auto).length;if(!n){toast('No suggestions left');return}snap();c.auto={};dirty();drawS();toast(`${n} labels confirmed`)};
+
+/* ---------- 3 · language ---------- */
+const SUBS=[['mist','Mistakes','spell-check'],['link','Linking words','arrow-right-left'],['sent','Sentences','type'],['vocab','Vocabulary','a-large-small'],['more','More views','layers']];
+const SUBHINT={mist:'Dotted orange = the computer suggests a mistake. Tap it to accept or dismiss. Tap one word, then another, to mark your own.',link:'Every linking word in colour by what it does. Tap one to judge it.',sent:'S = simple · Co = compound (and, but, so) · Cx = complex (because, which, if…). Band 7 needs a mix.',vocab:'The same colour = the same word used again. Red = informal words.',more:'The same views as in the Reading tool: phrases, word types, chunks and clauses.'};
+const MORE=[['phrase','Phrases'],['pos','Word types'],['chunk','Chunks'],['clause','Clauses & links'],['sent','Sentences']];
+function drawL(){const c=C(),st=WR.stats(c);
+ $('#sub').innerHTML=SUBS.map(s=>`<button class="${ui.lang===s[0]?'on':''}" data-sub="${s[0]}">${I(s[2])} ${s[1]}${s[0]==='mist'&&c.sugg.length?`<span class="n">${c.sugg.length}</span>`:''}</button>`).join('');
+ $('#s3hint').textContent=SUBHINT[ui.lang];
+ if(ui.lang==='more'){$('#s3leg').innerHTML=`<div class="subnav" style="margin:0">${MORE.map(m=>`<button class="${ui.more===m[0]?'on':''}" data-more="${m[0]}">${m[1]}</button>`).join('')}</div><div id="rdleg"></div>`;
+  if(c.engine==='quick'&&ui.more!=='sent'){$('#s3').innerHTML='<div class="warn">These views need the text engine. Start the app with Start.bat and analyse again.</div>'}
+  else RD.render($('#s3'),$('#rdleg'),c,{layer:ui.more,filter:ui.filter,focus:false,cur:-1});
+  $('#s3p').innerHTML=`<h3>${I('layers')} ${MORE.find(m=>m[0]===ui.more)[1]}</h3><div class="small">Tap a colour above to show only that kind. Tap a word to see what it is.</div><div class="help">Use these with the class to notice how good sentences are built – for example, find all the noun phrases in the body paragraphs.</div>`;return}
+ $('#s3leg').innerHTML=WR.legend(ui.lang,c,st);
+ $('#s3').innerHTML=WR.essayHTML(c,{view:ui.lang,st,hit:ui.pick,noStrip:true});
+ if(ui.sg)$$(`#s3 [data-sg="${ui.sg}"]`).forEach(x=>x.classList.add('hit'));if(ui.mk)$$(`#s3 [data-mk="${ui.mk}"]`).forEach(x=>x.classList.add('hit'));if(ui.lk)$$(`#s3 [data-lk="${ui.lk}"]`).forEach(x=>x.classList.add('hit'));
+ $('#s3p').innerHTML=({mist:mistPanel,link:linkPanel,sent:sentPanel,vocab:vocabPanel})[ui.lang](c,st)}
+const catChips=(cur,attr)=>`<div class="vg">${WR.CATS.map(k=>`<button class="vb c" ${attr}="${k}" aria-pressed="${cur===k}">${k}</button>`).join('')}</div>`;
+function mistPanel(c){const X=s=>WR.findS(c,s);const q=m=>{const x=X(m.sid);return x?esc(WR.spanText(x.s,m.s,m.e)):''};let h='';
+ if(ui.pick){const x=X(ui.pick.sid);h+=`<div class="card" style="border-color:var(--ink)"><h3>${I('pencil')} Mark a mistake</h3><div class="quote">${esc(WR.spanText(x.s,ui.pick.s,ui.pick.e))}</div><div class="small">Tap another word in the same sentence to make it longer.</div>
+  <label class="l" for="fFix">Correction</label><input type="text" id="fFix" placeholder="the right words (empty = delete them)">${catChips(ui.pickCat||'Grammar','data-pcat')}<label class="l" for="fMsg">Short rule (optional)</label><input type="text" id="fMsg" placeholder="‘People’ is plural.">
+  <div class="row" style="margin-top:.5rem"><button class="btn" id="bAddMk">${I('check')} Add the mistake</button><button class="btn ghost" data-cancel="1">Cancel</button></div></div>`}
+ if(ui.mk){const m=c.marks.find(m=>m.id===ui.mk);if(m)h+=`<div class="card" style="border-color:var(--ink)"><h3>${I('pencil')} Your mark</h3><div class="quote">${q(m)}</div><label class="l" for="fEFix">Correction</label><input type="text" id="fEFix" data-mf="fix" value="${esc(m.fix||'')}">${catChips(m.cat,'data-mcat')}<label class="l" for="fEMsg">Rule / note</label><input type="text" id="fEMsg" data-mf="msg" value="${esc(m.msg||'')}"><div class="row" style="margin-top:.5rem"><button class="btn sm red" data-del="${m.id}">${I('trash-2')} Remove</button><button class="btn sm ghost" data-cancel="1">Done</button></div></div>`}
+ h+=`<h3>${I('sparkles')} Suggested by the computer <span class="small">(${c.sugg.length})</span></h3>`;
+ h+=c.sugg.length?`<div class="row" style="margin-bottom:.4rem"><button class="btn sm" id="bAccAll">${I('check-check')} Accept all</button><button class="btn sm ghost" id="bDisAll">${I('x')} Dismiss all</button></div><div class="list">${c.sugg.map(g=>`<div class="it ${ui.sg===g.id?'on':''}" data-sgi="${g.id}"><div><span class="q">${q(g)}</span>${g.fix||g.fix===''?` → <span class="fx">${g.fix?esc(g.fix):'(delete)'}</span>`:''} <span class="small">${esc(g.cat)}</span></div><div class="m">${esc(g.msg)}</div><div class="row" style="margin-top:.3rem"><button class="btn sm" data-acc="${g.id}">${I('check')} Accept</button><button class="btn sm ghost" data-dis="${g.id}">${I('x')} Dismiss</button></div></div>`).join('')}</div>`:`<div class="small">Nothing left to check.</div>`;
+ h+=`<h3 style="margin-top:.8rem">${I('spell-check')} Mistakes in the feedback <span class="small">(${c.marks.length})</span></h3>`;
+ h+=c.marks.length?`<div class="list">${c.marks.map(m=>`<button class="it ${ui.mk===m.id?'on':''}" data-mki="${m.id}"><span class="q">${q(m)}</span>${m.fix||m.fix===''?` → <span class="fx">${m.fix?esc(m.fix):'(delete)'}</span>`:''} <span class="small">${esc(m.cat)}</span>${m.msg?`<div class="m">${esc(m.msg)}</div>`:''}</button>`).join('')}</div>`:`<div class="small">Accept a suggestion or mark your own.</div>`;
+ return h}
+function linkPanel(c,st){const tiles=`<div class="tiles"><div class="tile"><b>${st.real.length}</b><span>linking phrases</span></div><div class="tile"><b>${Object.keys(st.byFn).length}</b><span>kinds</span></div><div class="tile"><b>${Math.round(st.startRatio*100)}%</b><span>sentences start with one</span></div></div>`;
+ const mx=Math.max(1,...Object.values(st.byFn));const bars=Object.keys(WR.FN).filter(f=>st.byFn[f]).map(f=>`<div class="fbar" style="--fc:var(--f-${f})"><span>${WR.FN[f][0]}</span><span class="bar"><i style="width:${st.byFn[f]/mx*100}%"></i></span><b>${st.byFn[f]}</b></div>`).join('');
+ const flags=[];if(st.startRatio>.6)flags.push('Almost every sentence starts with a linking phrase – it sounds mechanical. Some ideas can be linked with reference words (this, these, such) instead.');
+ Object.keys(st.byTxt).filter(k=>st.byTxt[k]>=3).forEach(k=>flags.push(`‘${k}’ is used ${st.byTxt[k]} times.`));
+ if(st.q.two&&!st.byFn.contrast)flags.push('No contrast words (however, on the other hand…) – but the question has two sides.');
+ const last=c.paras[c.paras.length-1];if(last&&last.role==='conclusion'&&!st.real.some(l=>l.fn==='conclusion'))flags.push('The conclusion has no concluding phrase (In conclusion, To sum up…).');
+ let h=`<h3>${I('arrow-right-left')} Linking words</h3>${tiles}${bars}${flags.map(f=>`<div class="warn">${esc(f)}</div>`).join('')}`;
+ if(ui.lk){const sid=ui.lk.split('.').slice(0,-1).join('.'),k=+ui.lk.split('.').pop();const x=WR.findS(c,sid);const l=x&&WR.linkers(x.s).find(l=>l.s===k);if(l){const J=c.lk[ui.lk]||{};
+  h+=`<div class="card" style="border-color:var(--ink);margin-top:.6rem"><div class="ph"><span class="badge" style="--rc:var(--f-${l.fn})">${esc(l.txt)}</span><span class="small">${WR.FN[l.fn][0]} · ${WR.FN[l.fn][1]}</span></div><div class="quote">${esc(WR.sText(x.s))}</div>${WR.LG.map(([g,o])=>`<div class="vg">${o.map((lb,j)=>`<button class="vb ${j?'b':'g'}" data-lg="${g}" data-lj="${j}" aria-pressed="${J[g]===j}">${lb}</button>`).join('')}</div>`).join('')}<label class="l" for="fLkN">Note</label><input type="text" id="fLkN" data-lkn="1" value="${esc(J.note||'')}" placeholder="‘Moreover’ adds an idea, but this sentence does not support the point."></div>`}}
+ h+=`<details class="q" style="margin-top:.5rem"><summary>${I('lightbulb')} Better choices to teach</summary><div class="small">Adding: furthermore, in addition · Contrast: however, whereas, on the other hand · Result: therefore, as a result, consequently · Example: for instance, such as · Reference instead of a linker: <b>This</b> means…, <b>Such</b> policies…</div></details>`;
+ return h}
+function sentPanel(c,st){const T=st.types,n=st.sents||1;const bar=(k,l)=>`<div class="fbar" style="--fc:var(--t-${k})"><span>${l}</span><span class="bar"><i style="width:${T[k]/n*100}%"></i></span><b>${T[k]}</b></div>`;
+ const longs=WR.all(c).filter(x=>WR.nWords(x.s)>32||WR.nWords(x.s)<6);
+ return `<h3>${I('type')} Sentence types</h3><div class="tiles"><div class="tile"><b>${st.sents}</b><span>sentences</span></div><div class="tile"><b>${st.avg}</b><span>words on average</span></div><div class="tile"><b>${Math.round(T.complex/n*100)}%</b><span>complex</span></div></div>${bar('simple','Simple')}${bar('compound','Compound')}${bar('complex','Complex')}
+ ${T.complex/n<.35?'<div class="warn">Few complex sentences. Band 6+ needs some with because, which, although, if…</div>':''}
+ ${longs.length?`<h3 style="margin-top:.6rem">Very long or very short</h3><div class="list">${longs.map(x=>`<div class="it warn"><b>${WR.nWords(x.s)} words</b> · ${esc(WR.sText(x.s).slice(0,80))}</div>`).join('')}</div>`:''}
+ <details class="q" style="margin-top:.5rem"><summary>${I('lightbulb')} Ideas for the class</summary><div class="small">Join two simple sentences with <b>which</b> or <b>because</b>. Turn a compound sentence (and…) into a complex one (Although…, …).</div></details>`}
+function vocabPanel(c,st){const inf=c.marks.concat(c.sugg).filter(m=>m.cat==='Style');
+ return `<h3>${I('a-large-small')} Vocabulary</h3><div class="tiles"><div class="tile"><b>${st.words}</b><span>words</span></div><div class="tile"><b>${Math.round(st.range*100)}%</b><span>different words</span></div><div class="tile"><b>${st.rep.filter(r=>!r.topic).length}</b><span>repeated</span></div></div>
+ ${st.rep.length?`<div class="list">${st.rep.map(r=>`<div class="it ${r.topic?'':'warn'}"><b>${esc(r.lem)}</b> ×${r.n} <span class="small">${esc(r.forms.join(', '))}</span>${r.topic?'<div class="m">A topic word from the task – repeating it is normal, but try a synonym once.</div>':''}${r.alt?`<div class="m">Try: ${esc(r.alt)}</div>`:''}</div>`).join('')}</div>`:'<div class="okb">No word is repeated too often.</div>'}
+ ${inf.length?`<h3 style="margin-top:.6rem">Informal</h3><div class="list">${inf.map(m=>{const x=WR.findS(c,m.sid);return `<div class="it bad"><b>${esc(WR.spanText(x.s,m.s,m.e))}</b>${m.fix?` → <span class="fx">${esc(m.fix)}</span>`:''}<div class="m">${esc(m.msg)}</div></div>`}).join('')}</div>`:''}
+ ${st.cover.length?`<h3 style="margin-top:.6rem">Key words of the task</h3><div class="chips">${st.cover.map(k=>`<span class="chipb" style="--rc:${k.ok?'var(--s)':'var(--bad)'}">${k.ok?I('check'):I('x')} ${esc(k.k)}</span>`).join('')}</div>`:''}`}
+$('#sub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b){ui.lang=b.dataset.sub;ui.pick=ui.sg=ui.mk=ui.lk=null;ui.filter=null;drawL()}});
+$('#s3leg').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){ui.more=m.dataset.more;ui.filter=null;drawL();return}const f=e.target.closest('[data-f]');if(f&&ui.lang==='more'){ui.filter=ui.filter===f.dataset.f?null:f.dataset.f;drawL()}});
+$('#s3').addEventListener('click',e=>{const c=C(),w=e.target.closest('.w');if(!w)return;const sEl=w.closest('.wr-s');
+ if(ui.lang==='mist'&&sEl){const sid=sEl.dataset.sid,k=+w.dataset.k;
+  if(w.dataset.sg){ui.sg=w.dataset.sg;ui.mk=ui.pick=null;drawL();document.querySelector(`[data-sgi="${ui.sg}"]`)?.scrollIntoView({block:'nearest'});return}
+  if(w.dataset.mk){ui.mk=w.dataset.mk;ui.sg=ui.pick=null;drawL();return}
+  if(ui.pick&&ui.pick.sid===sid){ui.pick={sid,s:Math.min(ui.pick.s,k),e:Math.max(ui.pick.e,k+1)}}else ui.pick={sid,s:k,e:k+1};ui.sg=ui.mk=null;drawL();setTimeout(()=>$('#fFix')&&$('#fFix').focus(),0);return}
+ if(ui.lang==='link'&&w.dataset.lk){ui.lk=w.dataset.lk;drawL();return}});
+$('#s3p').addEventListener('click',e=>{const c=C(),t=e.target;let b;
+ if(t.closest('[data-cancel]')){ui.pick=ui.mk=ui.sg=null;drawL();return}
+ if((b=t.closest('[data-pcat]'))){ui.pickCat=b.dataset.pcat;$$('[data-pcat]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(t.closest('#bAddMk')){snap();c.marks.push({id:WR.nid('m'),sid:ui.pick.sid,s:ui.pick.s,e:ui.pick.e,cat:ui.pickCat||'Grammar',fix:$('#fFix').value,msg:$('#fMsg').value.trim(),src:'teacher'});c.sugg=c.sugg.filter(g=>!(g.sid===ui.pick.sid&&g.s<ui.pick.e&&g.e>ui.pick.s));ui.pick=null;dirty();drawL();return}
+ if((b=t.closest('[data-acc]'))){snap();const g=c.sugg.find(x=>x.id===b.dataset.acc);c.sugg=c.sugg.filter(x=>x!==g);c.marks.push({id:WR.nid('m'),sid:g.sid,s:g.s,e:g.e,cat:g.cat,fix:g.fix,msg:g.msg,src:'auto'});ui.sg=null;dirty();drawL();return}
+ if((b=t.closest('[data-dis]'))){snap();c.sugg=c.sugg.filter(x=>x.id!==b.dataset.dis);ui.sg=null;dirty();drawL();return}
+ if(t.closest('#bAccAll')){snap();c.sugg.forEach(g=>c.marks.push({id:WR.nid('m'),sid:g.sid,s:g.s,e:g.e,cat:g.cat,fix:g.fix,msg:g.msg,src:'auto'}));const n=c.sugg.length;c.sugg=[];dirty();drawL();toast(n+' mistakes accepted');return}
+ if(t.closest('#bDisAll')){if(!confirm('Dismiss all the suggestions?'))return;snap();c.sugg=[];dirty();drawL();return}
+ if((b=t.closest('[data-sgi]'))&&!t.closest('button')){ui.sg=b.dataset.sgi;ui.mk=ui.pick=null;drawL();return}
+ if((b=t.closest('[data-mki]'))){ui.mk=b.dataset.mki;ui.sg=ui.pick=null;drawL();return}
+ if((b=t.closest('[data-mcat]'))){snap();const m=c.marks.find(m=>m.id===ui.mk);m.cat=b.dataset.mcat;dirty();drawL();return}
+ if((b=t.closest('[data-del]'))){snap();c.marks=c.marks.filter(m=>m.id!==b.dataset.del);ui.mk=null;dirty();drawL();return}
+ if((b=t.closest('[data-lg]'))){snap();const J=c.lk[ui.lk]=c.lk[ui.lk]||{};const g=b.dataset.lg,j=+b.dataset.lj;J[g]=J[g]===j?null:j;dirty();drawL();return}});
+$('#s3p').addEventListener('input',e=>{const c=C(),t=e.target;if(t.dataset.mf){const m=c.marks.find(m=>m.id===ui.mk);if(m){m[t.dataset.mf]=t.value;dirty();$('#s3').innerHTML=WR.essayHTML(c,{view:'mist',noStrip:true});$$(`#s3 [data-mk="${ui.mk}"]`).forEach(x=>x.classList.add('hit'))}}
+ if(t.dataset.lkn){const J=c.lk[ui.lk]=c.lk[ui.lk]||{};J.note=t.value;dirty()}});
+$('#s3p').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fFix'){e.preventDefault();$('#bAddMk').click()}});
+
+/* ---------- 4 · feedback ---------- */
+const BANDS=['','4','4.5','5','5.5','6','6.5','7','7.5','8','8.5','9'];
+function overallBand(c){const b=['ta','cc','lr','gra'].map(k=>parseFloat(c.crit[k].band)).filter(x=>!isNaN(x));if(b.length<4)return null;const a=b.reduce((x,y)=>x+y,0)/4;return Math.floor(a*2+.5)/2}
+const checkList=a=>`<ul class="checks">${a.map(([l,s,d])=>`<li class="${s}"><span class="ci">${s==='ok'?'✓':s==='bad'?'✗':'–'}</span><span>${esc(l)}${d?`<small>${esc(d)}</small>`:''}</span></li>`).join('')}</ul>`;
+function drawOverall(){const c=C(),st=WR.stats(c),ob=overallBand(c);
+ $('#overall').innerHTML=`<div><div class="small">Overall band</div><div class="big">${ob==null?'–':ob.toFixed(1)}</div></div><div class="small" style="flex:1;min-width:14rem">${ob==null?'Choose a band for all four criteria.':'The average of the four bands, rounded to the nearest half band (the IELTS rule).'}<br>${st.words} words · ${st.paras} paragraphs · ${c.marks.length} mistakes marked · question: ${esc(st.q.name)}</div>`}
+function drawF(){const c=C(),st=WR.stats(c),cr=WR.crit(c,st);drawOverall();
+ $('#crit').innerHTML=WR.CRIT.map(([k,n,uz])=>`<div class="card"><h3>${n}<small>${uz}</small></h3>${checkList(cr[k])}<div class="row" style="margin-top:.6rem"><label for="b-${k}"><b>Band</b></label><select id="b-${k}" data-band="${k}">${BANDS.map(b=>`<option value="${b}" ${String(c.crit[k].band)===b?'selected':''}>${b||'–'}</option>`).join('')}</select></div><label class="l" for="n-${k}">Comment</label><textarea id="n-${k}" data-cn="${k}" placeholder="What is good, and the one thing to improve next.">${esc(c.crit[k].note||'')}</textarea></div>`).join('')}
+$('#crit').addEventListener('change',e=>{const s=e.target.closest('[data-band]');if(s){C().crit[s.dataset.band].band=s.value;dirty();drawOverall()}});
+$('#crit').addEventListener('input',e=>{const t=e.target.closest('[data-cn]');if(t){C().crit[t.dataset.cn].note=t.value;dirty()}});
+$('#bPrompt').onclick=async()=>{const p=WR.prompt(C());try{await navigator.clipboard.writeText(p)}catch(e){const t=document.createElement('textarea');t.value=p;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$('#copied').textContent='Copied. Now paste it into your AI app.'};
+$('#bAI').onclick=()=>{snap();const r=WR.parseAI(C(),$('#fAI').value);$('#aiRes').textContent=r.ok?`Done: ${r.ok} lines put in.${r.miss.length?` ${r.miss.length} lines could not be matched.`:''}`:'Could not read the answer – paste the whole answer.';if(r.ok){dirty();drawF()}};
+
+/* ---------- 5 · save ---------- */
+const SRC={};async function sources(){if(!SRC.tpl){const g=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('missing '+u);return r.text()});[SRC.tpl,SRC.js,SRC.css]=await Promise.all([g('/writing-lesson.html'),g('/textkit.js'),g('/textkit.css')])}return SRC}
+const json=o=>JSON.stringify(o).replace(/</g,'\\u003c');
+function cleanCfg(){const c=JSON.parse(JSON.stringify(C()));delete c._why;return c}
+async function buildHTML(){const S=await sources();const c=cleanCfg();return S.tpl.replace('/*TEXTKIT_CSS*/',()=>S.css).replace('/*TEXTKIT_JS*/',()=>S.js.replace(/<\/script/gi,'<\\/script')).replace('/*CFG*/',()=>json(c)).replace('<title>Writing lesson</title>',()=>`<title>${esc(c.title||'Writing lesson')}</title>`)}
+function drawSave(){const c=C(),st=WR.stats(c);if(!$('#fName').value)$('#fName').value=Rr.fileName||safeName('Writing '+c.title)+'.html';
+ const nAuto=Object.keys(c.auto).length;
+ $('#checks5').innerHTML=`<div class="okb">${st.paras} paragraphs · ${st.sents} sentences · ${c.marks.length} mistakes · ${Object.keys(c.note).length} notes</div>${nAuto?`<div class="warn">${nAuto} PEEL labels are still suggestions. Students will see them as your answers – check them in step 2.</div>`:''}${c.sugg.length?`<div class="small">${c.sugg.length} suggested mistakes were not accepted – they are not in the file.</div>`:''}`;
+ $('#bOpen').style.display=Rr.server?'':'none'}
+$('#bPrev').onclick=async()=>window.open(URL.createObjectURL(new Blob([await buildHTML()],{type:'text/html'})),'_blank');
+$('#bSave').onclick=async()=>{let n=$('#fName').value.trim()||'writing-lesson.html';if(!/\.html?$/i.test(n))n+='.html';
+ if(Rr.server){const prev=Rr.fileName;Rr.fileName=n;if(!await autosave()){Rr.fileName=prev;$('#saved').innerHTML='<div class="warn">Save failed. Check the file name and try again.</div>';return}$('#saved').innerHTML=`<div class="okb">Saved in the output folder: <span class="mono">${esc(Rr.fileName)}</span> · <a href="/output/${encodeURIComponent(Rr.fileName)}" target="_blank">open it</a></div>`;return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await buildHTML()],{type:'text/html'}));a.download=n;document.body.appendChild(a);a.click();a.remove()};
+$('#bOpen').onclick=()=>fetch('/api/open',{method:'POST'});
+/* the student report */
+function reportHTML(){const S=SRC,c=C(),st=WR.stats(c),cr=WR.crit(c,st),ob=overallBand(c);
+ const crit=WR.CRIT.map(([k,n])=>`<section class="cr"><h3>${n}${c.crit[k].band?`<span class="bd">${esc(c.crit[k].band)}</span>`:''}</h3>${c.crit[k].note?`<p>${esc(c.crit[k].note)}</p>`:''}${checkList(cr[k])}</section>`).join('');
+ const mis=c.marks.map(m=>{const x=WR.findS(c,m.sid);return x?`<tr><td><s>${esc(WR.spanText(x.s,m.s,m.e))}</s></td><td><b>${esc(m.fix||'')}</b></td><td>${esc(m.cat)}</td><td>${esc(m.msg||'')}</td></tr>`:''}).join('');
+ return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="lesson-kind" content="report"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc((c.student||'Student')+' · '+(c.title||'Writing'))}</title><style>${S.css}
+body{margin:0;background:#fff;color:#1d2433;font:16px/1.55 "Segoe UI",Roboto,Arial,sans-serif}main{max-width:52rem;margin:0 auto;padding:1.5rem 1rem}h1{margin:0 0 .2rem;font-size:1.8rem}h2{margin:1.6rem 0 .5rem}.mute{color:#6b7280}.ob{font-size:3rem;font-weight:800;line-height:1}.crs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}@media(max-width:700px){.crs{grid-template-columns:1fr}}
+.cr{border:2px solid #e2d8c6;border-radius:.8rem;padding:.7rem .9rem}.cr h3{margin:0 0 .3rem;display:flex;justify-content:space-between}.bd{background:#1d2433;color:#fff;border-radius:.4rem;padding:0 .5rem}
+.checks{list-style:none;padding:0;margin:.3rem 0 0;display:grid;gap:.25rem;font-size:.92rem}.checks li{display:flex;gap:.4rem}.checks .ci{width:1.2rem;height:1.2rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.7rem;flex:none}.ok .ci{background:#1f9d55}.bad .ci{background:#d64545}.na .ci{background:#cbd5e1}.checks small{color:#6b7280;margin-left:.3rem}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2d8c6;padding:.4rem;text-align:left;vertical-align:top}.wrap{overflow-x:auto}.wr-text{font-size:1.1rem}</style></head><body class="wr"><main>
+<h1>Writing feedback${c.student?' · '+esc(c.student):''}</h1><div class="mute">${esc(c.title||'')} · ${esc(new Date().toLocaleDateString('en-GB'))} · ${st.words} words</div>
+${c.task?`<p><b>Task:</b> ${esc(c.task)}</p>`:''}<div style="display:flex;gap:1rem;align-items:center;margin:1rem 0"><div class="ob">${ob==null?'–':ob.toFixed(1)}</div><div class="mute">Overall band</div></div>
+<div class="crs">${crit}</div>
+<h2>Your essay with corrections</h2>${WR.essayHTML(c,{view:'mist',sugg:false,noStrip:true})}
+<h2>The structure (PEEL)</h2>${WR.essayHTML(c,{view:'peel',autoMark:false})}
+${mis?`<h2>Mistakes</h2><div class="wrap"><table><tr><th>You wrote</th><th>Correct</th><th>Type</th><th>Rule</th></tr>${mis}</table></div>`:''}
+</main></body></html>`}
+$('#bRepPrev').onclick=async()=>{await sources();window.open(URL.createObjectURL(new Blob([reportHTML()],{type:'text/html'})),'_blank')};
+$('#bRep').onclick=async()=>{await sources();const c=C();const n=safeName('Report '+(c.student||'student')+' '+(c.title||''))+'.html';const html=reportHTML();
+ if(Rr.server){const r=await (await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,create:true,html})})).json();$('#savedRep').innerHTML=r.ok?`<div class="okb">Saved: <span class="mono">${esc(r.name)}</span> · <a href="/output/${encodeURIComponent(r.name)}" target="_blank">open it</a></div>`:`<div class="warn">${esc(r.error||'Not saved')}</div>`;return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=n;document.body.appendChild(a);a.click();a.remove()};
+/* ---------- start ---------- */
+ping().then(recent);go(1);count();qtype();
+window.__W={get cfg(){return Rr.cfg},go,ui};
+</script>
+</body>
+</html>

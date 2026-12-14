@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading Lesson Builder</title>
+<style>
+:root{--ink:#1d2433;--acc:#ff5a36;--teal:#13838a;--gold:#ffc233;--bg:#f6f2ea;--line:#e2d8c6;--mute:#6b7280;--s:#1f9d55;--fs:.85}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Roboto,Arial,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:var(--ink);color:#fff;padding:.6rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header h1{margin:0;font-size:1.2rem}
+header a{color:#cbd2e0;font-size:.9rem}
+#conn,#saveInd{font-size:.85rem;padding:.2rem .6rem;border-radius:1rem;background:#2d3750}
+#conn.ok,#saveInd.ok{background:var(--s)}#conn.no{background:#8a2a2a}#saveInd.dirty{background:#b7791f}
+#saveInd{margin-left:auto}
+nav{display:flex;gap:.4rem;padding:.6rem 1rem;background:#fff;border-bottom:2px solid var(--line);flex-wrap:wrap}
+nav button{border:2px solid var(--line);background:#fff;border-radius:2rem;padding:.35rem .9rem;font-weight:700}
+nav button.on{background:var(--gold);border-color:var(--gold)}
+nav .d{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--ink);color:#fff;text-align:center;font-size:.8rem;line-height:1.4rem;margin-right:.3rem}
+main{max-width:78rem;margin:0 auto;padding:1rem}
+.panel{display:none}.panel.on{display:block}
+h2{margin:.2rem 0 .6rem;font-size:1.35rem}
+.card{background:#fff;border:2px solid var(--line);border-radius:.9rem;padding:.8rem 1rem;margin-bottom:.8rem}
+label.l{display:block;font-weight:700;margin:.5rem 0 .2rem}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:.6rem;padding:.45rem .6rem;background:#fff}
+textarea{min-height:16rem;font-size:1rem;line-height:1.5}
+.btn{border:0;border-radius:.6rem;padding:.55rem 1rem;font-weight:700;background:var(--teal);color:#fff}
+.btn.big{font-size:1.1rem;padding:.75rem 1.4rem}.btn.gold{background:var(--gold);color:var(--ink)}.btn.ghost{background:#efe5d2;color:var(--ink)}.btn.sm{padding:.3rem .6rem;font-size:.85rem}
+.btn:disabled{opacity:.45}
+.help{background:#eef8f6;border-left:5px solid var(--teal);border-radius:.5rem;padding:.55rem .8rem;margin:.5rem 0;font-size:.93rem}
+.warn{background:#fff4e5;border-left:5px solid #e08a00;border-radius:.5rem;padding:.55rem .8rem;margin:.5rem 0}
+.ok{background:#e8f7ee;border-left:5px solid var(--s);border-radius:.5rem;padding:.55rem .8rem;margin:.5rem 0}
+.small{font-size:.85rem;color:var(--mute)}.mono{font-family:Consolas,monospace;background:#f3efe6;border-radius:.3rem;padding:0 .25rem}
+.foot{display:flex;justify-content:space-between;margin-top:1rem}
+.lay{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.5rem}
+.lay button{border:2px solid var(--line);background:#fff;border-radius:.6rem;padding:.35rem .8rem;font-weight:700}
+.lay button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#pv{background:#fffdf8;border:2px solid var(--line);border-radius:.9rem;padding:.8rem 1rem}
+#menu{position:fixed;z-index:90;background:#fff;border:2px solid var(--ink);border-radius:.7rem;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:.4rem;display:none;max-width:22rem}
+#menu .mt{font-weight:800;margin:.1rem .3rem .3rem}
+#menu button{display:block;width:100%;text-align:left;border:0;background:#f6f2ea;border-radius:.4rem;padding:.35rem .55rem;margin:.2rem 0;font-size:.9rem}
+#menu button:hover{background:#ffe9a8}
+#menu .mg{font-size:.78rem;font-weight:700;color:var(--mute);margin:.35rem .3rem .1rem}#menu .mc{display:flex;flex-wrap:wrap;gap:.25rem}#menu button.chip{display:inline-flex;width:auto;align-items:center;margin:0;font-size:.82rem;padding:.25rem .5rem}#menu{max-height:80vh;overflow:auto}
+#menu .sw{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.35rem;vertical-align:middle}
+.uzrow{display:grid;grid-template-columns:minmax(12rem,1fr) 1.3fr;gap:.5rem;align-items:center;padding:.25rem 0;border-bottom:1px dashed var(--line)}
+.uzrow .en{font-weight:600}
+.uzrow .n{color:var(--mute);font-size:.8rem;margin-right:.3rem}
+.recent{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.5rem}
+.rc{border:2px solid var(--line);border-radius:.7rem;padding:.45rem .6rem;background:#fffdf8}
+.rc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+:root{--ink:#1d2433;--bg:#fbf7ef;--line:#e6dccb;--mute:#6b7280;--fs:1;
+ --noun:#2563eb;--pron:#0ea5e9;--verb:#dc2626;--adj:#16a34a;--adv:#9333ea;--prep:#d97706;--det:#78716c;--conj:#db2777;--num:#0d9488;--part:#64748b;--other:#94a3b8;
+ --NP:#2563eb;--VP:#dc2626;--PP:#d97706;--ADJP:#16a34a;--ADVP:#9333ea;
+ --c-coord:#db2777;--c-reason:#d97706;--c-time:#0d9488;--c-condition:#9333ea;--c-relative:#16a34a;--c-that:#2563eb;--c-contrast:#be123c;--c-purpose:#7c3aed;--c-result:#ea580c;--c-sequence:#0891b2;--c-add:#db2777;--c-choice:#a16207}
+/* ===== RD: reading renderer styles ===== */
+.rd-legend{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:0 0 .7rem}
+.rd-chip{border:2px solid var(--c);background:#fff;color:var(--ink);border-radius:2rem;padding:.2rem .7rem;font-weight:700;font-size:.88rem;min-height:2.3rem;display:inline-flex;align-items:center;gap:.35rem}
+.rd-chip i{width:.9rem;height:.9rem;border-radius:50%;background:var(--c);display:inline-block}
+.rd-chip small{font-weight:400;color:var(--mute)}
+.rd-chip.off{opacity:.35}
+.rd-hint{font-size:.85rem;color:var(--mute)}
+.rd-text{font-size:calc(1.35rem*var(--fs));line-height:2.35;max-width:62rem}
+.rd-text p{margin:0 0 .9rem}
+.w{cursor:pointer;border-radius:.2rem}
+.w.tip{background:#fde68a}
+/* sentences */
+.rd-sn{display:block;padding:.15rem .5rem;border-radius:.6rem;margin:.15rem 0}
+.rd-sn:nth-child(odd){background:#eef2ff}.rd-sn:nth-child(even){background:#fef3c7}
+.rd-num{display:inline-flex;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem;align-items:center;justify-content:center;margin-right:.4rem;vertical-align:middle}
+.rd-first{font-weight:800;border-bottom:3px solid #16a34a}
+.rd-end{display:inline-block;color:#fff;background:#dc2626;border-radius:50%;width:1.3em;height:1.3em;line-height:1.3em;text-align:center;font-weight:800;margin-left:.1em}
+/* chunks */
+.rd-ck{border-radius:.5rem;padding:.12rem .25rem;margin:0 .05rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rd-ck:nth-of-type(odd){background:#dbeafe}.rd-ck:nth-of-type(even){background:#fce7f3}
+.rd-ck.uz{box-shadow:inset 0 -3px 0 #0d9488}
+.rd-slash{color:#9ca3af;font-weight:800;margin:0 .15rem}
+/* word types */
+.L-pos .w[data-p]{color:var(--pc);font-weight:600;border-bottom:3px solid var(--pc)}
+/* phrases */
+.rd-ph{border-bottom:3px solid var(--pc);padding-bottom:calc(var(--d)*7px);border-radius:0 0 .2rem .2rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rd-tag{font-size:.55em;font-weight:800;color:#fff;background:var(--pc);border-radius:.3rem;padding:0 .25em;vertical-align:super;margin-right:.1em;line-height:1}
+/* clauses */
+.rd-cl{border:2px dashed var(--cc);border-radius:.5rem;padding:.1rem .25rem;background:color-mix(in srgb,var(--cc) 8%,transparent);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rd-link{background:var(--cc);color:#fff;border-radius:.35rem;padding:0 .2rem;font-weight:800}
+/* focus + filter + quiz */
+.focus .rd-s{opacity:.18;transition:opacity .2s}.focus .rd-s.cur{opacity:1}
+.filt .w[data-p]:not(.keep),.filt .rd-ph:not(.keep),.filt .rd-cl:not(.keep){--pc:#d1d5db;--cc:#d1d5db}
+.filt .rd-ph:not(.keep)>.rd-tag,.filt .rd-cl:not(.keep)>.rd-tag{opacity:.25}
+.quiz .w[data-p]:not(.rev){--pc:#9ca3af}
+.quiz .rd-ph:not(.rev){--pc:#9ca3af}.quiz .rd-ph:not(.rev)>.rd-tag{visibility:hidden}
+.quiz .rd-cl:not(.rev){--cc:#9ca3af}.quiz .rd-cl:not(.rev)>.rd-tag{visibility:hidden}
+.quiz .rd-link:not(.rev){--cc:#9ca3af}
+#tip{position:fixed;z-index:80;background:var(--ink);color:#fff;border-radius:.6rem;padding:.4rem .7rem;font-size:1.05rem;max-width:24rem;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none;pointer-events:none}
+#tip b{color:#facc15}
+#tip .uzl{display:inline-block;background:#0d9488;color:#fff;border-radius:.3rem;font-size:.7em;font-weight:800;padding:0 .3em;margin-right:.3em;vertical-align:middle}
+
+#pv{--fs:.9}#pv .rd-text{max-width:none}
+/* Icons: Lucide (ISC License, lucide.dev), bundled for offline use */
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:0 0 auto}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;background:var(--dc,#999)}.dot.s{--dc:#1f9d55}.dot.c{--dc:#d19a00}.dot.x{--dc:#2f6fd6}.dot.o{background:none;border:2px solid currentColor}
+.uzb{display:inline-block;background:#0d9488;color:#fff;border-radius:.3rem;font-size:.72em;font-weight:800;padding:0 .3em;vertical-align:.1em}
+
+.ic-book-open{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 5v16%27 /%3E %3Cpath d=%27M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z%27 /%3E%3C/svg%3E")}
+.ic-check{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27 /%3E%3C/svg%3E")}
+.ic-chevron-left{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m15 18-6-6 6-6%27 /%3E%3C/svg%3E")}
+.ic-chevron-right{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m9 18 6-6-6-6%27 /%3E%3C/svg%3E")}
+.ic-copy{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect width=%2714%27 height=%2714%27 x=%278%27 y=%278%27 rx=%272%27 ry=%272%27 /%3E %3Cpath d=%27M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2%27 /%3E%3C/svg%3E")}
+.ic-crosshair{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27 /%3E %3Cline x1=%2722%27 x2=%2718%27 y1=%2712%27 y2=%2712%27 /%3E %3Cline x1=%276%27 x2=%272%27 y1=%2712%27 y2=%2712%27 /%3E %3Cline x1=%2712%27 x2=%2712%27 y1=%276%27 y2=%272%27 /%3E %3Cline x1=%2712%27 x2=%2712%27 y1=%2722%27 y2=%2718%27 /%3E%3C/svg%3E")}
+.ic-eye{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0%27 /%3E %3Ccircle cx=%2712%27 cy=%2712%27 r=%273%27 /%3E%3C/svg%3E")}
+.ic-eye-off{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49%27 /%3E %3Cpath d=%27M14.084 14.158a3 3 0 0 1-4.242-4.242%27 /%3E %3Cpath d=%27M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143%27 /%3E %3Cpath d=%27m2 2 20 20%27 /%3E%3C/svg%3E")}
+.ic-folder-open{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2%27 /%3E%3C/svg%3E")}
+.ic-headphones{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3%27 /%3E%3C/svg%3E")}
+.ic-house{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8%27 /%3E %3Cpath d=%27M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%27 /%3E%3C/svg%3E")}
+.ic-layout-template{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect width=%2718%27 height=%277%27 x=%273%27 y=%273%27 rx=%271%27 /%3E %3Crect width=%279%27 height=%277%27 x=%273%27 y=%2714%27 rx=%271%27 /%3E %3Crect width=%275%27 height=%277%27 x=%2716%27 y=%2714%27 rx=%271%27 /%3E%3C/svg%3E")}
+.ic-maximize{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M8 3H5a2 2 0 0 0-2 2v3%27 /%3E %3Cpath d=%27M21 8V5a2 2 0 0 0-2-2h-3%27 /%3E %3Cpath d=%27M3 16v3a2 2 0 0 0 2 2h3%27 /%3E %3Cpath d=%27M16 21h3a2 2 0 0 0 2-2v-3%27 /%3E%3C/svg%3E")}
+.ic-refresh-cw{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8%27 /%3E %3Cpath d=%27M21 3v5h-5%27 /%3E %3Cpath d=%27M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16%27 /%3E %3Cpath d=%27M8 16H3v5%27 /%3E%3C/svg%3E")}
+.ic-undo-2{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 14 4 9l5-5%27 /%3E %3Cpath d=%27M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11%27 /%3E%3C/svg%3E")}
+.ic-pen-line{--i:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 20h9%27 /%3E %3Cpath d=%27M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z%27 /%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<header><h1><i class="ic ic-book-open"></i> Reading Lesson Builder</h1><span id="conn">…</span><a href="/"><i class="ic ic-house"></i> Home</a> <a href="/lesson"><i class="ic ic-layout-template"></i> Lesson Builder</a> <a href="/listening"><i class="ic ic-headphones"></i> Listening lessons</a> <a href="/writing"><i class="ic ic-pen-line"></i> Writing</a><span id="saveInd"></span></header>
+<nav id="nav"></nav>
+<main>
+<section class="panel" data-p="1">
+ <h2>1 · The text</h2>
+ <div class="card">
+  <label class="l">Lesson title</label><input type="text" id="fTitle" placeholder="Grade 6 · Unit 3 · Sweet ambition">
+  <label class="l">Reading passage – copy it from the book or the internet</label>
+  <textarea id="fTxt" placeholder="Paste the text here. Leave an empty line between paragraphs."></textarea>
+  <div style="margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+   <button class="btn big" id="bAn">Analyse the text <i class="ic ic-chevron-right"></i></button><button class="btn ghost" id="bSample">Try a sample text</button><span id="st" class="small"></span></div>
+  <div class="help">The computer finds the <b>sentences</b>, the <b>chunks</b> (groups of words we read together), the <b>phrases</b>, the <b>type of every word</b> and the <b>parts of long sentences</b> with their linking words. You can correct anything in the next step.</div>
+ </div>
+ <div id="recent"></div>
+</section>
+
+<section class="panel" data-p="2">
+ <h2>2 · Check and fix</h2>
+ <div class="lay" id="lay"></div>
+ <div class="help" id="fixHelp"></div>
+ <div id="pv"><div id="pvLegend"></div><div id="pvText"></div></div>
+ <div style="margin-top:.5rem"><button class="btn ghost" id="bUndo"><i class="ic ic-undo-2"></i> Undo</button> <span class="small">The computer is usually right, but not always – you are the teacher!</span></div>
+ <div class="foot"><button class="btn ghost" data-go="1"><i class="ic ic-chevron-left"></i> Back</button><button class="btn big" data-go="3">Next: Uzbek <i class="ic ic-chevron-right"></i></button></div>
+</section>
+
+<section class="panel" data-p="3">
+ <h2>3 · Uzbek for each chunk (optional)</h2>
+ <div class="card">
+  <b>Fast way – ask any AI (ChatGPT, Gemini, Claude…):</b>
+  <ol style="margin:.4rem 0">
+   <li><button class="btn sm" id="bPrompt"><i class="ic ic-copy"></i> Copy the AI prompt</button> <span class="small" id="copied"></span></li>
+   <li>Open your AI app or website, paste it and send.</li>
+   <li>Copy the AI's whole answer and paste it here: <textarea id="fAI" style="min-height:5rem;margin-top:.3rem" placeholder="Paste the AI's answer here"></textarea><button class="btn sm gold" id="bAI" style="margin-top:.3rem">Put the Uzbek in</button> <span class="small" id="aiRes"></span></li>
+  </ol>
+  <div class="small">Or type it yourself below. Students see it when they tap a chunk.</div>
+ </div>
+ <div class="card" id="uzList"></div>
+ <div class="foot"><button class="btn ghost" data-go="2"><i class="ic ic-chevron-left"></i> Back</button><button class="btn big" data-go="4">Next: save <i class="ic ic-chevron-right"></i></button></div>
+</section>
+
+<section class="panel" data-p="4">
+ <h2>4 · Save the lesson</h2>
+ <div class="card">
+  <div id="checks"></div>
+  <label class="l">File name</label><input type="text" id="fName">
+  <div style="margin-top:.7rem;display:flex;gap:.5rem;flex-wrap:wrap">
+   <button class="btn big gold" id="bPrev"><i class="ic ic-eye"></i> Preview</button><button class="btn big" id="bSave">Save lesson file</button><button class="btn big ghost" id="bOpen"><i class="ic ic-folder-open"></i> Open the output folder</button></div>
+  <div id="saved"></div>
+  <div class="help">The lesson file works offline in Chrome on any smart board, computer or phone. After the first save, every change is saved automatically.</div>
+ </div>
+ <div class="foot"><button class="btn ghost" data-go="3"><i class="ic ic-chevron-left"></i> Back</button><span></span></div>
+</section>
+</main>
+<div id="menu"></div>
+<div id="tip"></div>
+<script>
+const TEMPLATE="<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"lesson-kind\" content=\"reading\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no\">\n<title>Reading lesson<\/title>\n<!-- Made with the Reading Lesson Builder. All lesson data is in the JSON block id=\"cfg\". -->\n<style>\n:root{--ink:#1d2433;--bg:#fbf7ef;--line:#e6dccb;--mute:#6b7280;--fs:1;\n --noun:#2563eb;--pron:#0ea5e9;--verb:#dc2626;--adj:#16a34a;--adv:#9333ea;--prep:#d97706;--det:#78716c;--conj:#db2777;--num:#0d9488;--part:#64748b;--other:#94a3b8;\n --NP:#2563eb;--VP:#dc2626;--PP:#d97706;--ADJP:#16a34a;--ADVP:#9333ea;\n --c-coord:#db2777;--c-reason:#d97706;--c-time:#0d9488;--c-condition:#9333ea;--c-relative:#16a34a;--c-that:#2563eb;--c-contrast:#be123c;--c-purpose:#7c3aed;--c-result:#ea580c;--c-sequence:#0891b2;--c-add:#db2777;--c-choice:#a16207}\n*{box-sizing:border-box}\nhtml{font-size:clamp(14px,1.3vw,26px)}\nbody{margin:0;background:var(--bg);color:var(--ink);font-family:\"Segoe UI\",Roboto,Arial,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\nbutton{font:inherit;cursor:pointer;touch-action:manipulation}\nheader{display:flex;align-items:center;gap:.4rem;padding:.35rem .7rem;background:var(--ink);color:#fff;flex-wrap:wrap}\nheader h1{font-size:1.05rem;margin:0 .5rem 0 0;max-width:20rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.hb{border:0;border-radius:.6rem;background:#2d3750;color:#fff;min-height:2.6rem;min-width:2.6rem;padding:0 .75rem;font-weight:700;font-size:.92rem}\n.hb.on{background:#facc15;color:var(--ink)}\n.sp{flex:1}\nmain{flex:1;min-height:0;overflow:auto;padding:.8rem 1.2rem 2rem}\n/* ===== RD: reading renderer styles ===== */\n.rd-legend{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:0 0 .7rem}\n.rd-chip{border:2px solid var(--c);background:#fff;color:var(--ink);border-radius:2rem;padding:.2rem .7rem;font-weight:700;font-size:.88rem;min-height:2.3rem;display:inline-flex;align-items:center;gap:.35rem}\n.rd-chip i{width:.9rem;height:.9rem;border-radius:50%;background:var(--c);display:inline-block}\n.rd-chip small{font-weight:400;color:var(--mute)}\n.rd-chip.off{opacity:.35}\n.rd-hint{font-size:.85rem;color:var(--mute)}\n.rd-text{font-size:calc(1.35rem*var(--fs));line-height:2.35;max-width:62rem}\n.rd-text p{margin:0 0 .9rem}\n.w{cursor:pointer;border-radius:.2rem}\n.w.tip{background:#fde68a}\n/* sentences */\n.rd-sn{display:block;padding:.15rem .5rem;border-radius:.6rem;margin:.15rem 0}\n.rd-sn:nth-child(odd){background:#eef2ff}.rd-sn:nth-child(even){background:#fef3c7}\n.rd-num{display:inline-flex;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem;align-items:center;justify-content:center;margin-right:.4rem;vertical-align:middle}\n.rd-first{font-weight:800;border-bottom:3px solid #16a34a}\n.rd-end{display:inline-block;color:#fff;background:#dc2626;border-radius:50%;width:1.3em;height:1.3em;line-height:1.3em;text-align:center;font-weight:800;margin-left:.1em}\n/* chunks */\n.rd-ck{border-radius:.5rem;padding:.12rem .25rem;margin:0 .05rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}\n.rd-ck:nth-of-type(odd){background:#dbeafe}.rd-ck:nth-of-type(even){background:#fce7f3}\n.rd-ck.uz{box-shadow:inset 0 -3px 0 #0d9488}\n.rd-slash{color:#9ca3af;font-weight:800;margin:0 .15rem}\n/* word types */\n.L-pos .w[data-p]{color:var(--pc);font-weight:600;border-bottom:3px solid var(--pc)}\n/* phrases */\n.rd-ph{border-bottom:3px solid var(--pc);padding-bottom:calc(var(--d)*7px);border-radius:0 0 .2rem .2rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}\n.rd-tag{font-size:.55em;font-weight:800;color:#fff;background:var(--pc);border-radius:.3rem;padding:0 .25em;vertical-align:super;margin-right:.1em;line-height:1}\n/* clauses */\n.rd-cl{border:2px dashed var(--cc);border-radius:.5rem;padding:.1rem .25rem;background:color-mix(in srgb,var(--cc) 8%,transparent);box-decoration-break:clone;-webkit-box-decoration-break:clone}\n.rd-link{background:var(--cc);color:#fff;border-radius:.35rem;padding:0 .2rem;font-weight:800}\n/* focus + filter + quiz */\n.focus .rd-s{opacity:.18;transition:opacity .2s}.focus .rd-s.cur{opacity:1}\n.filt .w[data-p]:not(.keep),.filt .rd-ph:not(.keep),.filt .rd-cl:not(.keep){--pc:#d1d5db;--cc:#d1d5db}\n.filt .rd-ph:not(.keep)>.rd-tag,.filt .rd-cl:not(.keep)>.rd-tag{opacity:.25}\n.quiz .w[data-p]:not(.rev){--pc:#9ca3af}\n.quiz .rd-ph:not(.rev){--pc:#9ca3af}.quiz .rd-ph:not(.rev)>.rd-tag{visibility:hidden}\n.quiz .rd-cl:not(.rev){--cc:#9ca3af}.quiz .rd-cl:not(.rev)>.rd-tag{visibility:hidden}\n.quiz .rd-link:not(.rev){--cc:#9ca3af}\n#tip{position:fixed;z-index:80;background:var(--ink);color:#fff;border-radius:.6rem;padding:.4rem .7rem;font-size:1.05rem;max-width:24rem;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none;pointer-events:none}\n#tip b{color:#facc15}\n#tip .uzl{display:inline-block;background:#0d9488;color:#fff;border-radius:.3rem;font-size:.7em;font-weight:800;padding:0 .3em;margin-right:.3em;vertical-align:middle}\n/* ===== end RD styles ===== */\n.fnav{position:fixed;right:1rem;bottom:1rem;display:none;gap:.4rem;z-index:20}\n.focus~.fnav,.fnav.on{display:flex}\n.fnav button{border:0;border-radius:1rem;background:var(--ink);color:#fff;font-size:1.3rem;font-weight:800;min-width:4.5rem;min-height:3.4rem}\n/* Icons: Lucide (ISC License, lucide.dev), bundled for offline use */\n.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:0 0 auto}\n.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;background:var(--dc,#999)}.dot.s{--dc:#1f9d55}.dot.c{--dc:#d19a00}.dot.x{--dc:#2f6fd6}.dot.o{background:none;border:2px solid currentColor}\n.uzb{display:inline-block;background:#0d9488;color:#fff;border-radius:.3rem;font-size:.72em;font-weight:800;padding:0 .3em;vertical-align:.1em}\n\n.ic-chevron-left{--i:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m15 18-6-6 6-6%27 /%3E%3C/svg%3E\")}\n.ic-chevron-right{--i:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m9 18 6-6-6-6%27 /%3E%3C/svg%3E\")}\n.ic-crosshair{--i:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27 /%3E %3Cline x1=%2722%27 x2=%2718%27 y1=%2712%27 y2=%2712%27 /%3E %3Cline x1=%276%27 x2=%272%27 y1=%2712%27 y2=%2712%27 /%3E %3Cline x1=%2712%27 x2=%2712%27 y1=%276%27 y2=%272%27 /%3E %3Cline x1=%2712%27 x2=%2712%27 y1=%2722%27 y2=%2718%27 /%3E%3C/svg%3E\")}\n.ic-eye-off{--i:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49%27 /%3E %3Cpath d=%27M14.084 14.158a3 3 0 0 1-4.242-4.242%27 /%3E %3Cpath d=%27M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143%27 /%3E %3Cpath d=%27m2 2 20 20%27 /%3E%3C/svg%3E\")}\n.ic-maximize{--i:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M8 3H5a2 2 0 0 0-2 2v3%27 /%3E %3Cpath d=%27M21 8V5a2 2 0 0 0-2-2h-3%27 /%3E %3Cpath d=%27M3 16v3a2 2 0 0 0 2 2h3%27 /%3E %3Cpath d=%27M16 21h3a2 2 0 0 0 2-2v-3%27 /%3E%3C/svg%3E\")}\n<\/style>\n<\/head>\n<body>\n<header>\n <h1 id=\"ttl\"><\/h1>\n <div id=\"layers\" style=\"display:flex;gap:.3rem;flex-wrap:wrap\"><\/div>\n <span class=\"sp\"><\/span>\n <button class=\"hb\" data-k=\"focus\" title=\"One sentence at a time\"><i class=\"ic ic-crosshair\"><\/i> Focus<\/button>\n <button class=\"hb\" data-k=\"quiz\" title=\"Colours hidden \u2013 tap to reveal\"><i class=\"ic ic-eye-off\"><\/i> Quiz<\/button>\n <button class=\"hb\" data-k=\"fs-\">A\u2212<\/button><button class=\"hb\" data-k=\"fs+\">A+<\/button><button class=\"hb\" data-k=\"full\"><i class=\"ic ic-maximize\"><\/i><\/button>\n<\/header>\n<main><div id=\"legend\"><\/div><div id=\"text\"><\/div><\/main>\n<div class=\"fnav\" id=\"fnav\"><button data-k=\"prev\"><i class=\"ic ic-chevron-left\"><\/i><\/button><button data-k=\"next\"><i class=\"ic ic-chevron-right\"><\/i><\/button><\/div>\n<div id=\"tip\"><\/div>\n<script type=\"application/json\" id=\"cfg\">/*CFG*/<\/script>\n<script>\n/* ===== RD: reading renderer engine ===== */\nconst RD=(()=>{\n const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/<\/g,'&lt;').replace(/>/g,'&gt;');\n const POSG={NOUN:'noun',PROPN:'noun',PRON:'pron',VERB:'verb',AUX:'verb',ADJ:'adj',ADV:'adv',ADP:'prep',DET:'det',CCONJ:'conj',SCONJ:'conj',NUM:'num',PART:'part',INTJ:'other',X:'other',SYM:'other',PUNCT:null,SPACE:null};\n const POSN={noun:['noun','ot'],pron:['pronoun','olmosh'],verb:['verb','fe\\'l'],adj:['adjective','sifat'],adv:['adverb','ravish'],prep:['preposition','predlog'],det:['a / the / this\u2026','artikl, aniqlovchi'],conj:['joining word','bog\\'lovchi'],num:['number','son'],part:['to / \\'s','yuklama'],other:['other','boshqa']};\n const PHN={NP:['noun phrase','ot birikmasi'],VP:['verb','fe\\'l'],PP:['preposition phrase','predlogli birikma'],ADJP:['adjective phrase','sifat'],ADVP:['adverb','ravish']};\n const PHS={NP:'N',VP:'V',PP:'P',ADJP:'Adj',ADVP:'Adv'};\n const CLN={coord:['and / but / so + clause','bog\\'langan gap'],reason:['reason (because\u2026)','sabab'],time:['time (when\u2026)','vaqt'],condition:['condition (if\u2026)','shart'],relative:['who / which / that\u2026','aniqlovchi ergash gap'],that:['what someone says / thinks','to\\'ldiruvchi gap'],contrast:['contrast (but / although)','zidlov'],purpose:['purpose (so that\u2026)','maqsad'],result:['result (so)','natija'],sequence:['order (first, then\u2026)','ketma-ketlik'],add:['adding (and)','qo\\'shish'],choice:['choice (or)','tanlov']};\n const CLS={coord:'+ clause',reason:'reason',time:'time',condition:'condition',relative:'describes',that:'says / thinks',contrast:'contrast',purpose:'purpose',result:'result',sequence:'order',add:'adding',choice:'choice'};\n const LAYERS=[['text','Text'],['sent','Sentences'],['chunk','Chunks'],['phrase','Phrases'],['pos','Word types'],['clause','Clauses & links']];\n const HINT={text:'Tap a word to see the Uzbek of its chunk.',sent:'Each sentence starts with a capital letter and ends with . ? or !',chunk:'Read chunk by chunk. Tap a chunk for the Uzbek.',phrase:'Words that belong together. Tap a colour below to show only that kind.',pos:'Every word has a job. Tap a colour below to find all of them.',clause:'Dashed boxes = the parts of a long sentence. Coloured words link them.'};\n function sents(cfg){const out=[];(cfg.paras||[]).forEach((p,pi)=>p.sents.forEach((s,si)=>out.push({pi,si,s,n:out.length})));return out}\n function chunkIdx(s,k){let c=0;for(let j=0;j<s.chunks.length;j++)if(s.chunks[j]<=k)c=j;return c}\n function uzOf(cfg,pi,si,c){return (cfg.uz||{})[pi+'.'+si+'.'+c]||''}\n function tokHTML(s,k,ctx){const t=s.tokens[k];const g=POSG[t.pos];return `<span class=\"w\" data-k=\"${k}\"${g?` data-p=\"${g}\" style=\"--pc:var(--${g})\"`:''}>${esc(t.t)}<\/span>`}\n function nest(s,spans,open,close,ctx){/* spans: non-crossing [{s,e,...}] \u2192 nested HTML */\n  const n=s.tokens.length,sorted=spans.slice().sort((a,b)=>a.s-b.s||b.e-a.e);let h='',stack=[],j=0;\n  for(let k=0;k<n;k++){while(j<sorted.length&&sorted[j].s===k){h+=open(sorted[j]);stack.push(sorted[j]);j++}\n   h+=tokHTML(s,k,ctx);\n   while(stack.length&&stack[stack.length-1].e===k+1){stack.pop();h+=close()}\n   h+=esc(s.tokens[k].ws)}\n  while(stack.length){stack.pop();h+=close()}return h}\n function depth(spans){spans.forEach(a=>{a._d=0});const by=spans.slice().sort((a,b)=>(a.e-a.s)-(b.e-b.s));by.forEach(a=>{by.forEach(b=>{if(b!==a&&b.s<=a.s&&b.e>=a.e&&(b.e-b.s)>(a.e-a.s))b._d=Math.max(b._d,a._d+1)})})}\n function sentHTML(cfg,x,layer,st){const s=x.s,ctx={x};let inner='';\n  if(layer==='sent'){let h='';const n=s.tokens.length;let first=s.tokens.findIndex(t=>t.pos!=='PUNCT');\n   for(let k=0;k<n;k++){const t=s.tokens[k];let w=tokHTML(s,k);if(k===first)w=`<span class=\"rd-first\">${w}<\/span>`;if(k===n-1&&/^[.?!]+$/.test(t.t))w=`<span class=\"rd-end\">${esc(t.t)}<\/span>`;h+=w+esc(t.ws)}\n   return `<span class=\"rd-s rd-sn\" data-n=\"${x.n}\"><span class=\"rd-num\">${x.n+1}<\/span>${h}<\/span>`}\n  if(layer==='chunk'){const b=s.chunks.concat([s.tokens.length]);for(let c=0;c<b.length-1;c++){let h='';for(let k=b[c];k<b[c+1];k++)h+=tokHTML(s,k)+(k<b[c+1]-1?esc(s.tokens[k].ws):'');\n    inner+=`<span class=\"rd-ck ${uzOf(cfg,x.pi,x.si,c)?'uz':''}\" data-c=\"${c}\">${h}<\/span>`+(c<b.length-2?`<span class=\"rd-slash\">/<\/span>`:'')+' '}}\n  else if(layer==='phrase'){const sp=s.phrases.map(p=>({...p}));depth(sp);const f=st.filter;\n   inner=nest(s,sp,p=>`<span class=\"rd-ph ${f&&f===p.type?'keep':''}\" data-t=\"${p.type}\" style=\"--pc:var(--${p.type});--d:${p._d}\"><span class=\"rd-tag\">${PHS[p.type]}<\/span>`,()=>'<\/span>')}\n  else if(layer==='clause'){const L={};(s.links||[]).forEach(l=>L[l.i]=l.role);const f=st.filter;\n   const sp=s.clauses.map(c=>({...c}));let h='';const n=s.tokens.length,sorted=sp.sort((a,b)=>a.s-b.s||b.e-a.e);let stack=[],j=0;\n   for(let k=0;k<n;k++){while(j<sorted.length&&sorted[j].s===k){const c=sorted[j];h+=`<span class=\"rd-cl ${f&&f===c.type?'keep':''}\" data-t=\"${c.type}\" style=\"--cc:var(--c-${c.type})\"><span class=\"rd-tag\" style=\"--pc:var(--c-${c.type})\">${esc(CLS[c.type]||c.type)}<\/span>`;stack.push(c);j++}\n    let w=tokHTML(s,k);if(L[k])w=`<span class=\"rd-link ${f&&f===L[k]?'keep':''}\" data-t=\"${L[k]}\" style=\"--cc:var(--c-${L[k]})\">${w}<\/span>`;h+=w;\n    while(stack.length&&stack[stack.length-1].e===k+1){stack.pop();h+='<\/span>'}h+=esc(s.tokens[k].ws)}\n   while(stack.length){stack.pop();h+='<\/span>'}inner=h}\n  else{inner=s.tokens.map((t,k)=>tokHTML(s,k)+esc(t.ws)).join('')}\n  return `<span class=\"rd-s\" data-n=\"${x.n}\">${inner}<\/span> `}\n function legend(layer,st,cfg){const chip=(key,col,name,uz)=>`<button class=\"rd-chip ${st.filter&&st.filter!==key?'off':''}\" data-f=\"${key}\" style=\"--c:${col}\"><i><\/i>${name}<small>${uz}<\/small><\/button>`;\n  let h='';const used=new Set();const all=sents(cfg);\n  if(layer==='pos'){all.forEach(x=>x.s.tokens.forEach(t=>{const g=POSG[t.pos];if(g)used.add(g)}));h=Object.keys(POSN).filter(k=>used.has(k)).map(k=>chip(k,`var(--${k})`,POSN[k][0],POSN[k][1])).join('')}\n  else if(layer==='phrase'){all.forEach(x=>x.s.phrases.forEach(p=>used.add(p.type)));h=Object.keys(PHN).filter(k=>used.has(k)).map(k=>chip(k,`var(--${k})`,`${PHS[k]} = ${PHN[k][0]}`,PHN[k][1])).join('')}\n  else if(layer==='clause'){all.forEach(x=>{x.s.clauses.forEach(c=>used.add(c.type));(x.s.links||[]).forEach(l=>used.add(l.role))});h=Object.keys(CLN).filter(k=>used.has(k)).map(k=>chip(k,`var(--c-${k})`,CLN[k][0],CLN[k][1])).join('')}\n  return `<div class=\"rd-legend\">${h}<span class=\"rd-hint\">${HINT[layer]}<\/span><\/div>`}\n function render(textEl,legendEl,cfg,st){const all=sents(cfg);let h='',pi=-1;\n  all.forEach(x=>{if(x.pi!==pi){if(pi>=0)h+='<\/p>';h+='<p>';pi=x.pi}h+=sentHTML(cfg,x,st.layer,st)});h+='<\/p>';\n  textEl.innerHTML=`<div class=\"rd-text L-${st.layer} ${st.filter?'filt':''}\">${h}<\/div>`;\n  if(st.layer==='pos'&&st.filter)textEl.querySelectorAll(`.w[data-p=\"${st.filter}\"]`).forEach(w=>w.classList.add('keep'));\n  if(legendEl)legendEl.innerHTML=legend(st.layer,st,cfg);\n  textEl.classList.toggle('focus',!!st.focus);textEl.querySelectorAll('.rd-s').forEach(e=>e.classList.toggle('cur',+e.dataset.n===st.cur))}\n /* what to say when a word is tapped */\n function info(cfg,el,layer){const sEl=el.closest('.rd-s');if(!sEl)return'';const x=sents(cfg)[+sEl.dataset.n];const k=+el.dataset.k;const t=x.s.tokens[k];\n  const c=chunkIdx(x.s,k),uz=uzOf(cfg,x.pi,x.si,c);const g=POSG[t.pos];let h='';\n  if(layer==='pos'&&g)h=`<b>${esc(t.t)}<\/b> = ${POSN[g][0]} <small>(${POSN[g][1]})<\/small>`;\n  else if(layer==='phrase'){const ph=el.closest('.rd-ph');if(ph)h=`${PHN[ph.dataset.t][0]} <small>(${PHN[ph.dataset.t][1]})<\/small>`}\n  else if(layer==='clause'){const lk=el.closest('.rd-link'),cl=el.closest('.rd-cl');const k2=lk?lk.dataset.t:cl?cl.dataset.t:null;if(k2)h=`${CLN[k2][0]} <small>(${CLN[k2][1]})<\/small>`}\n  if(uz)h+=(h?'<br>':'')+`<span class=\"uzl\">UZ<\/span> ${esc(uz)}`;return h}\n return{render,info,sents,chunkIdx,uzOf,LAYERS,POSG,POSN,PHN,CLN,CLS,PHS,esc};\n})();\n/* ===== end RD ===== */\n\nconst cfg=JSON.parse(document.getElementById('cfg').textContent);\nconst $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];\ndocument.title=cfg.title||'Reading lesson';$('#ttl').textContent=cfg.title||'';\nconst st={layer:'text',filter:null,focus:false,cur:0,quiz:false};let fs=1;\nconst N=RD.sents(cfg).length;\nfunction draw(){$('#layers').innerHTML=RD.LAYERS.map(l=>`<button class=\"hb ${l[0]===st.layer?'on':''}\" data-k=\"layer\" data-l=\"${l[0]}\">${l[1]}<\/button>`).join('');\n RD.render($('#text'),$('#legend'),cfg,st);document.body.classList.toggle('quiz',st.quiz);$('#fnav').classList.toggle('on',st.focus);\n $$('[data-k=\"focus\"]').forEach(b=>b.classList.toggle('on',st.focus));$$('[data-k=\"quiz\"]').forEach(b=>b.classList.toggle('on',st.quiz));hideTip()}\nconst tip=$('#tip');let tipEl=null;\nfunction showTip(el,html){hideTip();if(!html)return;tipEl=el;el.classList.add('tip');tip.innerHTML=html;tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+'px'}\nfunction hideTip(){tip.style.display='none';if(tipEl){tipEl.classList.remove('tip');tipEl=null}}\nfunction goSent(n){st.cur=Math.max(0,Math.min(N-1,n));draw();const e=$(`.rd-s[data-n=\"${st.cur}\"]`);e&&e.scrollIntoView({block:'center',behavior:'smooth'})}\ndocument.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');\n if(b){const k=b.dataset.k;\n  if(k==='layer'){st.layer=b.dataset.l;st.filter=null;draw()}\n  else if(k==='focus'){st.focus=!st.focus;draw();if(st.focus)goSent(st.cur)}\n  else if(k==='quiz'){st.quiz=!st.quiz;draw()}\n  else if(k==='prev')goSent(st.cur-1);else if(k==='next')goSent(st.cur+1);\n  else if(k==='fs-'){fs=Math.max(.8,fs-.1);document.documentElement.style.setProperty('--fs',fs)}\n  else if(k==='fs+'){fs=Math.min(2,fs+.1);document.documentElement.style.setProperty('--fs',fs)}\n  else if(k==='full'){const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}\n  return}\n const f=e.target.closest('[data-f]');if(f){st.filter=st.filter===f.dataset.f?null:f.dataset.f;draw();return}\n let w=e.target.closest('.w');if(!w){const ck=e.target.closest('.rd-ck');if(ck)w=ck.querySelector('.w')}\n if(w){if(st.quiz){const r=w.closest('.rd-link')||(st.layer==='pos'?w:null)||w.closest('.rd-ph')||w.closest('.rd-cl');if(r&&!r.classList.contains('rev')){r.classList.add('rev');return}}\n  const sEl=w.closest('.rd-s');if(st.focus&&sEl&&+sEl.dataset.n!==st.cur){goSent(+sEl.dataset.n);return}\n  if(tipEl===w){hideTip();return}showTip(w,RD.info(cfg,w,st.layer));return}\n hideTip()});\ndocument.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&st.focus)goSent(st.cur+1);if(e.key==='ArrowLeft'&&st.focus)goSent(st.cur-1)});\ndocument.addEventListener('contextmenu',e=>e.preventDefault());\ndraw();\n<\/script>\n<\/body>\n<\/html>\n";
+const RD=new Function(TEMPLATE.slice(TEMPLATE.indexOf('/* ===== RD: reading renderer engine'),TEMPLATE.indexOf('/* ===== end RD ===== */'))+';return RD;')();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=RD.esc;
+const SERVER=location.protocol.startsWith('http');
+const R={title:'',text:'',paras:null,uz:{},fileName:null,server:false};
+let step=1,st={layer:'chunk',filter:null,focus:false,cur:0},UNDO=[];
+const STEPS=['Text','Check & fix','Uzbek','Save'];
+function nav(){$('#nav').innerHTML=STEPS.map((s,i)=>`<button class="${i+1===step?'on':''}" data-go="${i+1}"><span class="d">${i+1}</span>${s}</button>`).join('')}
+function go(n){if(n>1&&!R.paras){alert('Analyse the text first.');n=1}step=n;$$('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));nav();hideMenu();
+ if(n===2)draw();if(n===3)uzList();if(n===4)checks();scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+async function ping(){if(!SERVER){conn(false,'Engine not connected (opened as a file)');return}
+ try{const j=await (await fetch('/api/status')).json();conn(true,'Text engine ready'+(j.mock?' (TEST MODE)':''))}catch(e){conn(false,'Engine not running – start it with Start.bat')}}
+function conn(ok,t){const c=$('#conn');c.className=ok?'ok':'no';c.textContent=t;R.server=ok}
+function cfgNow(){return{v:1,kind:'reading',title:R.title||'Reading lesson',paras:R.paras,uz:R.uz,made:new Date().toISOString().slice(0,10)}}
+
+/* ---------- step 1 ---------- */
+$('#bSample').onclick=async()=>{try{$('#fTxt').value=await (await fetch('/samples/reading_sample.txt')).text();$('#fTitle').value='Sweet ambition'}catch(e){alert('Sample not found')}};
+$('#bAn').onclick=async()=>{const text=$('#fTxt').value.trim();if(!text){alert('Paste a text first.');return}if(!R.server){alert('Start the app with Start.bat first.');return}
+ if(R.paras&&!confirm('Analyse again? Your corrections and Uzbek for this text will be replaced.'))return;
+ R.title=$('#fTitle').value.trim()||text.split(/[.!?\n]/)[0].slice(0,40);$('#fTitle').value=R.title;$('#bAn').disabled=true;$('#st').innerHTML='<span class="spin"><i class="ic ic-refresh-cw"></i></span> Analysing… (the first time takes a little longer)';
+ try{const j=await (await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})).json();if(j.error)throw new Error(j.error);
+  R.paras=j.paras;R.uz={};R.text=text;UNDO=[];$('#st').textContent='';const ns=RD.sents(cfgNow()).length;$('#st').innerHTML=`<span style="color:var(--s);font-weight:700">Done: ${ns} sentences.</span>`;
+  await autosave(true);go(2)}catch(e){$('#st').textContent='Problem: '+e.message}finally{$('#bAn').disabled=false}};
+$('#fTitle').onchange=()=>{R.title=$('#fTitle').value.trim();markDirty()};
+
+/* ---------- step 2: preview + fixing ---------- */
+const FIX={text:'This is how the text looks. Choose a view above to check it.',sent:'Wrong sentence? Correct the punctuation in step 1 and press Analyse again.',chunk:'<b>Tap a word</b> to start a new chunk there. Tap the first word of a chunk to join it to the one before.',phrase:'<b>Tap a word</b> to change or remove the phrase it is in.',pos:'<b>Tap a word</b> to change its type.',clause:'<b>Tap a word</b> to change or remove a sentence part, or to mark / unmark a linking word.'};
+function draw(){$('#lay').innerHTML=RD.LAYERS.map(l=>`<button class="${l[0]===st.layer?'on':''}" data-l="${l[0]}">${l[1]}</button>`).join('');$('#fixHelp').innerHTML=FIX[st.layer];RD.render($('#pvText'),$('#pvLegend'),cfgNow(),st)}
+$('#lay').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){st.layer=b.dataset.l;st.filter=null;draw()}});
+$('#pvLegend').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){st.filter=st.filter===f.dataset.f?null:f.dataset.f;draw()}});
+const flat=()=>RD.sents(cfgNow());
+function snap(){UNDO.push(JSON.stringify({p:R.paras,u:R.uz}));if(UNDO.length>60)UNDO.shift()}
+$('#bUndo').onclick=()=>{const x=UNDO.pop();if(!x)return;const o=JSON.parse(x);R.paras=o.p;R.uz=o.u;draw();markDirty()};
+function menu(el,title,items){const m=$('#menu');const fns=[];const btn=(it,chip)=>{fns.push(it.fn);return `<button data-mi="${fns.length-1}" class="${chip?'chip':''}">${it.sw?`<span class="sw" style="background:${it.sw}"></span>`:''}${it.label}</button>`};
+ m.innerHTML=`<div class="mt">${title}</div>`+items.map(it=>it.chips?`<div class="mg">${it.group}</div><div class="mc">${it.chips.map(c=>btn(c,true)).join('')}</div>`:btn(it)).join('')+`<button data-mi="x" style="background:#fff;text-align:center">Cancel</button>`;
+ m.style.display='block';const r=el.getBoundingClientRect();m.style.left=Math.min(innerWidth-m.offsetWidth-8,Math.max(8,r.left))+'px';m.style.top=(r.bottom+8+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-8):r.bottom+8)+'px';
+ m.onclick=e=>{const b=e.target.closest('[data-mi]');if(!b)return;hideMenu();if(b.dataset.mi!=='x'){snap();fns[+b.dataset.mi]();draw();markDirty()}}}
+function hideMenu(){$('#menu').style.display='none'}
+const POSU={noun:'NOUN',pron:'PRON',verb:'VERB',adj:'ADJ',adv:'ADV',prep:'ADP',det:'DET',conj:'CCONJ',num:'NUM',part:'PART',other:'X'};
+const LINKROLES=['add','contrast','reason','time','condition','result','purpose','sequence','choice','relative','that'];
+$('#pvText').addEventListener('click',e=>{const w=e.target.closest('.w');if(!w){hideMenu();return}const sEl=w.closest('.rd-s');const x=flat()[+sEl.dataset.n];const s=x.s,k=+w.dataset.k,word=s.tokens[k].t;
+ if(st.layer==='chunk'){if(k===0)return;snap();const startTok=s.chunks.map(c=>c);const old={};startTok.forEach((t,c)=>{const u=R.uz[x.pi+'.'+x.si+'.'+c];if(u)old[t]=u});
+  const i=s.chunks.indexOf(k);if(i>=0)s.chunks.splice(i,1);else{s.chunks.push(k);s.chunks.sort((a,b)=>a-b)}
+  Object.keys(R.uz).filter(key=>key.startsWith(x.pi+'.'+x.si+'.')).forEach(key=>delete R.uz[key]);s.chunks.forEach((t,c)=>{if(old[t])R.uz[x.pi+'.'+x.si+'.'+c]=old[t]});draw();markDirty();return}
+ if(st.layer==='pos'){menu(w,`"${esc(word)}" is a…`,Object.keys(RD.POSN).map(g=>({label:`${RD.POSN[g][0]} <span class="small">${RD.POSN[g][1]}</span>`,sw:`var(--${g})`,fn:()=>{s.tokens[k].pos=POSU[g]}})));return}
+ if(st.layer==='phrase'){const inP=s.phrases.filter(p=>p.s<=k&&k<p.e).sort((a,b)=>(a.e-a.s)-(b.e-b.s));const txt=p=>s.tokens.slice(p.s,p.e).map(t=>t.t+t.ws).join('').trim();
+  if(!inP.length){menu(w,`"${esc(word)}" is not in a phrase`,[]);return}const items=[];
+  inP.forEach(p=>{items.push({group:`"${esc(txt(p).slice(0,34))}" is a ${RD.PHN[p.type][0]}. Change to:`,chips:Object.keys(RD.PHN).filter(t=>t!==p.type).map(t=>({label:RD.PHN[t][0],sw:`var(--${t})`,fn:()=>{p.type=t}})).concat([{label:'remove',fn:()=>{s.phrases.splice(s.phrases.indexOf(p),1)}}])})});
+  menu(w,'Phrase',items);return}
+ if(st.layer==='clause'){const items=[];s.links=s.links||[];const ln=s.links.find(l=>l.i===k);
+  if(ln)items.push({group:`Linking word "${esc(word)}" shows:`,chips:LINKROLES.map(r=>({label:(r===ln.role?'<i class="ic ic-check"></i> ':'')+RD.CLN[r][0].split(' (')[0],sw:`var(--c-${r})`,fn:()=>{ln.role=r}})).concat([{label:'not a linking word',fn:()=>{s.links.splice(s.links.indexOf(ln),1)}}])});
+  else items.push({label:`Mark "${esc(word)}" as a linking word`,fn:()=>{s.links.push({i:k,role:'add'});s.links.sort((a,b)=>a.i-b.i)}});
+  s.clauses.filter(c=>c.s<=k&&k<c.e).forEach(c=>{const txt=s.tokens.slice(c.s,c.e).map(t=>t.t+t.ws).join('').trim();
+   items.push({group:`Box "${esc(txt.slice(0,30))}${txt.length>30?'…':''}" is:`,chips:['coord','reason','time','condition','relative','that','contrast','purpose'].map(t=>({label:(t===c.type?'<i class="ic ic-check"></i> ':'')+RD.CLS[t],sw:`var(--c-${t})`,fn:()=>{c.type=t}})).concat([{label:'remove box',fn:()=>{s.clauses.splice(s.clauses.indexOf(c),1)}}])})});
+  menu(w,'Sentence parts',items);return}
+ const info=RD.info(cfgNow(),w,st.layer);if(info){const t=$('#tip');t.innerHTML=info;t.style.display='block';const r=w.getBoundingClientRect();t.style.left=r.left+'px';t.style.top=(r.top-t.offsetHeight-8)+'px';setTimeout(()=>t.style.display='none',2500)}});
+
+/* ---------- step 3: Uzbek ---------- */
+function chunkList(){const out=[];flat().forEach(x=>{const b=x.s.chunks.concat([x.s.tokens.length]);for(let c=0;c<b.length-1;c++)out.push({key:x.pi+'.'+x.si+'.'+c,en:x.s.tokens.slice(b[c],b[c+1]).map(t=>t.t+t.ws).join('').trim(),n:x.n})});return out}
+function uzList(){const L=chunkList();let last=-1;$('#uzList').innerHTML=L.map((c,i)=>{const sep=c.n!==last?`<div class="small" style="margin-top:.5rem">Sentence ${c.n+1}</div>`:'';last=c.n;return sep+`<div class="uzrow"><div class="en"><span class="n">${i+1}</span>${esc(c.en)}</div><input type="text" data-uz="${c.key}" value="${esc(R.uz[c.key]||'')}" placeholder="Uzbek…"></div>`}).join('')}
+$('#uzList').addEventListener('change',e=>{const i=e.target.closest('[data-uz]');if(!i)return;const v=i.value.trim();if(v)R.uz[i.dataset.uz]=v;else delete R.uz[i.dataset.uz];markDirty()});
+function prompt(){const L=chunkList();const full=flat().map(x=>x.s.tokens.map(t=>t.t+t.ws).join('').trim()).join(' ');
+ return `You are helping an English teacher in Uzbekistan. Students are 10–16 years old.
+Translate EACH numbered English chunk below into natural, simple Uzbek (Latin script).
+Rules:
+- Translate the meaning of the chunk as it is used in the full text (context below).
+- Keep each translation short – just that chunk, not the whole sentence.
+- Do not skip, merge or renumber chunks.
+- Reply with ONLY a JSON object, like: {"1": "...", "2": "..."}
+
+Full text (for context):
+${full}
+
+Chunks:
+${L.map((c,i)=>`${i+1}. ${c.en}`).join('\n')}`}
+$('#bPrompt').onclick=async()=>{const p=prompt();try{await navigator.clipboard.writeText(p);$('#copied').textContent='Copied! Now paste it into your AI.'}catch(e){const t=document.createElement('textarea');t.value=p;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('#copied').textContent='Copied! Now paste it into your AI.'}};
+$('#bAI').onclick=()=>{const txt=$('#fAI').value;const L=chunkList();let got={};const m=txt.match(/\{[\s\S]*\}/);
+ if(m){try{got=JSON.parse(m[0])}catch(e){try{got=JSON.parse(m[0].replace(/[“”]/g,'"').replace(/,\s*}/,'}'))}catch(e2){}}}
+ if(!Object.keys(got).length)txt.split(/\n/).forEach(r=>{const q=r.match(/^\s*"?(\d+)"?\s*[.):\-–]\s*"?(.+?)"?,?\s*$/);if(q)got[q[1]]=q[2]});
+ let n=0;L.forEach((c,i)=>{const v=got[String(i+1)];if(v&&String(v).trim()){if(!n)snap();R.uz[c.key]=String(v).trim();n++}});
+ $('#aiRes').textContent=n?`Done: ${n} of ${L.length} chunks have Uzbek now. Check them below.`:'Could not read the answer – paste the whole answer of the AI.';if(n){uzList();markDirty()}};
+
+/* ---------- step 4: save ---------- */
+function buildHTML(){return TEMPLATE.replace('/*CFG*/',()=>JSON.stringify(cfgNow()).replace(/<\//g,'<\\/')).replace('<title>Reading lesson</title>',()=>`<title>${esc(R.title||'Reading lesson')}</title>`)}
+const safeName=s=>(s||'reading-lesson').replace(/[^\p{L}\p{N} ._-]+/gu,' ').trim().replace(/\s+/g,'-').slice(0,80)||'reading-lesson';
+function checks(){const L=chunkList();const nuz=L.filter(c=>R.uz[c.key]).length;if(!$('#fName').value)$('#fName').value=safeName('Reading '+R.title)+'.html';
+ $('#checks').innerHTML=`<div class="ok">${flat().length} sentences · ${L.length} chunks</div>`+(nuz<L.length?`<div class="small">${L.length-nuz} chunks have no Uzbek (optional – step 3).</div>`:'');
+ $('#bOpen').style.display=R.server?'':'none';$('#bSave').textContent=R.server?'Save lesson file':'Download lesson file'}
+$('#bPrev').onclick=()=>window.open(URL.createObjectURL(new Blob([buildHTML()],{type:'text/html'})),'_blank');
+async function autosave(first){if(!R.server)return;const create=!R.fileName;if(create){if(!first)return;R.fileName=safeName('Reading '+(R.title||'lesson'))+'.html';$('#fName').value=R.fileName}
+ try{const r=await (await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:R.fileName,create,html:buildHTML()})})).json();if(!r.ok)throw new Error(r.error);R.fileName=r.name;$('#fName').value=r.name;ind('ok','Saved automatically');return true}catch(e){if(create)R.fileName=null;ind('dirty','Not saved: '+e.message);return false}}
+$('#bSave').onclick=async()=>{let n=$('#fName').value.trim()||'reading-lesson.html';if(!/\.html?$/i.test(n))n+='.html';
+ if(R.server){const previous=R.fileName;R.fileName=n;if(!await autosave()){R.fileName=previous;$('#saved').textContent='Save failed. Check the filename and try again.';return}$('#saved').innerHTML=`<div class="ok">Saved in the output folder: <span class="mono">${esc(n)}</span> · <a href="/output/${encodeURIComponent(n)}" target="_blank">open it</a></div>`;return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildHTML()],{type:'text/html'}));a.download=n;document.body.appendChild(a);a.click();a.remove()};
+$('#bOpen').onclick=()=>fetch('/api/open',{method:'POST'});
+let saveT=null;function ind(c,t){const i=$('#saveInd');i.className=c;i.textContent=t}
+function markDirty(){if(!R.fileName){ind('dirty','Not saved yet');return}ind('dirty','Saving soon…');clearTimeout(saveT);saveT=setTimeout(()=>autosave(),1500)}
+
+/* ---------- open old lessons ---------- */
+function loadLesson(h,name){const m=h.match(/<script type="application\/json" id="cfg">([\s\S]*?)<\/script>/);if(!m)return alert('Not a reading lesson file.');const c=JSON.parse(m[1]);if(c.kind!=='reading')return alert('This is a listening lesson – open it in the Listening builder.');
+ R.title=c.title||'';R.paras=c.paras;R.uz=c.uz||{};R.fileName=name||null;$('#fName').value=name||'';UNDO=[];$('#fTitle').value=R.title;$('#fTxt').value=RD.sents(c).reduce((a,x)=>a+(x.si===0&&x.pi>0?'\n\n':x.n?' ':'')+x.s.tokens.map(t=>t.t+t.ws).join('').trim(),'');ind('ok','Editing '+(name||''));go(2)}
+async function recent(){if(!R.server)return;let L=[];try{L=(await (await fetch('/api/list')).json()).filter(x=>x.kind==='reading')}catch(e){return}if(!L.length)return;
+ $('#recent').innerHTML=`<div class="card"><b>Your reading lessons</b><div class="recent" style="margin-top:.4rem">${L.slice(0,9).map(x=>`<div class="rc"><b title="${esc(x.name)}">${esc(x.name.replace(/\.html?$/i,''))}</b><span class="small">${esc(x.date)}</span><div style="margin-top:.3rem"><a class="btn sm gold" style="text-decoration:none" target="_blank" href="/output/${encodeURIComponent(x.name)}">Open</a> <button class="btn sm" data-edit="${esc(x.name)}">Edit</button></div></div>`).join('')}</div></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-edit]');if(!b)return;loadLesson(await (await fetch('/output/'+encodeURIComponent(b.dataset.edit))).text(),b.dataset.edit)});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&!e.target.closest('.w'))hideMenu()});
+ping().then(recent);go(1);
+</script>
+</body>
+</html>
