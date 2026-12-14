@@ -1,0 +1,7 @@
+# made on the teacher's computer by Start.bat
+runtime/
+__pycache__/
+*.pyc
+# lessons the teacher saves (keep the folder)
+output/*
+!output/README.txt
